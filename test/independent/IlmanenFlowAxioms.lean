@@ -357,6 +357,19 @@ library, including the geometric prerequisites and private declarations. -/
 #print axioms LeanGeometry.Ilmanen1995.HasLocalUnitComponents.count
 #print axioms LeanGeometry.Ilmanen1995.HasIntegralGaussianBlowup.unit_component_limits
 
+-- Ilmanen (1995), Theorem 4 (unrestricted genus and local cylinder genus).
+#print axioms LeanGeometry.Ilmanen1995.ProperImmersedSurfaceSlice.RadialCoareaKernel.ae_regularBall_curvature_upper_bound_local
+#print axioms LeanGeometry.Ilmanen1995.ProperImmersedSurfaceSlice.annular_curvatureEstimate_local
+#print axioms LeanGeometry.Ilmanen1995.ProperImmersedSurfaceSlice.annular_curvatureEstimate_radius_local
+#print axioms LeanGeometry.Ilmanen1995.smoothFlowBallLIntegral
+#print axioms LeanGeometry.Ilmanen1995.smoothFlowBallLIntegral_eq_ofReal
+#print axioms LeanGeometry.Ilmanen1995.measurable_smoothFlowBallLIntegral_on_Ico
+#print axioms LeanGeometry.Ilmanen1995.infinite_twiceCappedGenus_toNat_truncation
+#print axioms LeanGeometry.Ilmanen1995.local_integral_curvature_of_slicewise_proper_flow
+#print axioms LeanGeometry.Ilmanen1995.unrestricted_cylinder_integral_curvature_of_slicewise_proper_flow
+#print axioms LeanGeometry.Ilmanen1995.unrestricted_integral_curvature_of_slicewise_proper_flow
+#print axioms LeanGeometry.Ilmanen1995.unrestricted_integral_curvature_of_global_area_ratio
+
 open Lean Elab Command
 
 run_cmd do

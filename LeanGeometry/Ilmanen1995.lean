@@ -41,6 +41,7 @@ public import LeanGeometry.Ilmanen1995.TruncatedReciprocalTest
 public import LeanGeometry.Ilmanen1995.ReciprocalDivergence
 public import LeanGeometry.Ilmanen1995.EmbeddedUnitCuts
 public import LeanGeometry.Ilmanen1995.GaussianUnitComponents
+public import LeanGeometry.Ilmanen1995.UnrestrictedIntegralCurvature
 
 /-! # Compatibility imports for the Ilmanen development
 
