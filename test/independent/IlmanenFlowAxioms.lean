@@ -445,6 +445,9 @@ library, including the geometric prerequisites and private declarations. -/
 #print axioms LeanGeometry.Ilmanen1995.HasIntegralGaussianBlowup.embedded_regular_locus_smooth
 #print axioms LeanGeometry.Ilmanen1995.HasEmbeddedAnnularEndAt.smooth_at_center
 #print axioms LeanGeometry.Ilmanen1995.HasEmbeddedPuncturedDecomposition.smooth_everywhere
+#print axioms LeanGeometry.Ilmanen1995.unconditional_theorem1_punctureFilling
+#print axioms LeanGeometry.Ilmanen1995.unconditional_materialTwiceCappedGenus_punctureFilling_le
+#print axioms LeanGeometry.Ilmanen1995.unconditional_hasEmbeddedPuncturedDecomposition
 
 open Lean Elab Command
 
