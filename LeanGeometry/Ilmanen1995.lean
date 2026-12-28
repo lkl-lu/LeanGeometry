@@ -42,6 +42,13 @@ public import LeanGeometry.Ilmanen1995.ReciprocalDivergence
 public import LeanGeometry.Ilmanen1995.EmbeddedUnitCuts
 public import LeanGeometry.Ilmanen1995.GaussianUnitComponents
 public import LeanGeometry.Ilmanen1995.UnrestrictedIntegralCurvature
+public import LeanGeometry.Ilmanen1995.LocalWeakShrinkerMonotonicity
+public import LeanGeometry.Ilmanen1995.LocalMovingPlaneLimits
+public import LeanGeometry.Ilmanen1995.LocalWeakShrinkerGraphs
+public import LeanGeometry.Ilmanen1995.LocalSmoothShrinkerGraphs
+public import LeanGeometry.Ilmanen1995.UnitComponentSmoothGraphs
+public import LeanGeometry.Ilmanen1995.ShrinkerChartClassical
+public import LeanGeometry.Ilmanen1995.QuantitativeComponentGraphs
 
 /-! # Compatibility imports for the Ilmanen development
 

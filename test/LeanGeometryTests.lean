@@ -46,6 +46,7 @@ import LeanGeometryTests.IlmanenEmbeddedCuts
 import LeanGeometryTests.IlmanenComponents
 import LeanGeometryTests.IlmanenUnitComponents
 import LeanGeometryTests.IlmanenTheorem4
+import LeanGeometryTests.IlmanenUnitComponentGraphs
 import LeanGeometryTests.QValued
 import LeanGeometryTests.ToolchainMigration
 import LeanGeometryTests.QValuedTrace
