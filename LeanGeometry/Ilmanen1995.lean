@@ -49,6 +49,29 @@ public import LeanGeometry.Ilmanen1995.LocalSmoothShrinkerGraphs
 public import LeanGeometry.Ilmanen1995.UnitComponentSmoothGraphs
 public import LeanGeometry.Ilmanen1995.ShrinkerChartClassical
 public import LeanGeometry.Ilmanen1995.QuantitativeComponentGraphs
+public import LeanGeometry.Ilmanen1995.ConcentrationThreshold
+public import LeanGeometry.Ilmanen1995.RegularBranchedLocus
+public import LeanGeometry.Ilmanen1995.BlowupAtlasDiagonalization
+public import LeanGeometry.Ilmanen1995.BlowupAtlasConstruction
+public import LeanGeometry.Ilmanen1995.BlowupChartAtlasOverlap
+public import LeanGeometry.Ilmanen1995.BlowupChartAtlasInstance
+public import LeanGeometry.Ilmanen1995.BlowupRegularAtlas
+public import LeanGeometry.Ilmanen1995.ExhaustionGenusTransfer
+public import LeanGeometry.Ilmanen1995.AnnularEndDecomposition
+public import LeanGeometry.Ilmanen1995.ConformalBranchedShrinker
+public import LeanGeometry.Ilmanen1995.BranchedEndConstruction
+public import LeanGeometry.Ilmanen1995.BranchedEndGluing
+public import LeanGeometry.Ilmanen1995.BranchedEndInstance
+public import LeanGeometry.Ilmanen1995.BranchedEndLemma12
+public import LeanGeometry.Ilmanen1995.BlowupAtlasLemma12
+public import LeanGeometry.Ilmanen1995.CompactEmbeddedPreservation
+public import LeanGeometry.Ilmanen1995.BallHypersurfaceSeparation
+public import LeanGeometry.Ilmanen1995.EmbeddedHypersurfaceSeparation
+public import LeanGeometry.Ilmanen1995.EmbeddedRegularLocus
+public import LeanGeometry.Ilmanen1995.EmbeddedRegularLocusSheetCount
+public import LeanGeometry.Ilmanen1995.EmbeddedRegularLocusClosure
+public import LeanGeometry.Ilmanen1995.EmbeddedRegularLocusTheorem
+public import LeanGeometry.Ilmanen1995.EmbeddedPointRemoval
 
 /-! # Compatibility imports for the Ilmanen development
 

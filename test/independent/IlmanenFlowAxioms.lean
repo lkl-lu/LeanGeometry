@@ -425,6 +425,27 @@ library, including the geometric prerequisites and private declarations. -/
 #print axioms LeanGeometry.Ilmanen1995.quantitativeGraph_of_unitSmoothShrinkerGraphAt
 #print axioms LeanGeometry.Ilmanen1995.HasLocalUnitComponents.quantitative_center_graph
 
+-- Uniform concentration threshold, regular branched atlas, Lemma 12 conformal PDE, and 3D embedded locus.
+#print axioms LeanGeometry.Ilmanen1995.branchedConcentrationThreshold
+#print axioms LeanGeometry.Ilmanen1995.branchedConcentrationCountConstant
+#print axioms LeanGeometry.Ilmanen1995.branchedConcentrationThreshold_pos
+#print axioms LeanGeometry.Ilmanen1995.branchedConcentrationCountConstant_pos
+#print axioms LeanGeometry.Ilmanen1995.branchedConcentrationThreshold_sq_lt
+#print axioms LeanGeometry.Ilmanen1995.HasIntegralGaussianBlowup.nested_material_cuts_at_threshold
+#print axioms LeanGeometry.Ilmanen1995.HasIntegralGaussianBlowup.unit_component_limits_at_threshold
+#print axioms LeanGeometry.Ilmanen1995.HasIntegralGaussianBlowup.unit_component_smooth_graphs_at_threshold
+#print axioms LeanGeometry.Ilmanen1995.HasIntegralGaussianBlowup.unit_component_smooth_graphs_at_branchedConcentrationThreshold
+#print axioms LeanGeometry.Ilmanen1995.HasCurvatureConcentrationSet.ncard_closedBall_le_at_threshold
+#print axioms LeanGeometry.Ilmanen1995.HasCurvatureConcentrationSet.ncard_ball_le_branchedConcentrationCountConstant
+#print axioms LeanGeometry.Ilmanen1995.exists_unconditional_shrinker_chart_atlas
+#print axioms LeanGeometry.Ilmanen1995.unconditional_atlas_branched_ends
+#print axioms LeanGeometry.Ilmanen1995.isConformalParamAt_of_atlas_isothermal
+#print axioms LeanGeometry.Ilmanen1995.isConformalParamAt_of_isothermal_immersion
+#print axioms LeanGeometry.Ilmanen1995.compact_mcf_preserves_embeddedness
+#print axioms LeanGeometry.Ilmanen1995.HasIntegralGaussianBlowup.embedded_regular_locus_smooth
+#print axioms LeanGeometry.Ilmanen1995.HasEmbeddedAnnularEndAt.smooth_at_center
+#print axioms LeanGeometry.Ilmanen1995.HasEmbeddedPuncturedDecomposition.smooth_everywhere
+
 open Lean Elab Command
 
 run_cmd do
