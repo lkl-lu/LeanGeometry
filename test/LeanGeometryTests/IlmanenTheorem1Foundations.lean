@@ -189,6 +189,189 @@ example {M : Type} {E : Type uE}
   unconditional_materialTwiceCappedGenus_punctureFilling_le
     h hsel hQ hε D hφ_emb hφ_atlas hT2_X hcQ hc_fin hM_genus
 
+-- 9. Universe-shrinking a second-countable smooth surface to `Type 0` and genus/interior transport.
+universe uM in
+example (M : Type uM) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+    [ChartedSpace Plane M] [IsManifold IP ∞ M] [MeasurableSpace M] [BorelSpace M]
+    [Nonempty M] :
+    ∃ (M₀ : Type) (_ : TopologicalSpace M₀) (_ : T2Space M₀)
+      (_ : SecondCountableTopology M₀) (_ : ChartedSpace Plane M₀)
+      (_ : IsManifold IP ∞ M₀) (_ : MeasurableSpace M₀) (_ : BorelSpace M₀)
+      (_ : Nonempty M₀) (e : Diffeomorph IP IP M₀ M ∞),
+      Measurable e ∧ Measurable e.symm :=
+  exists_type0_smooth_surface_equiv M
+
+example {M₀ : Type} {M : Type*} [TopologicalSpace M₀] [T2Space M₀] [ChartedSpace Plane M₀]
+    [TopologicalSpace M] [T2Space M] [ChartedSpace Plane M]
+    (e : Diffeomorph IP IP M₀ M ∞) (S : CompactSmoothSubsurface M₀ ∞) {G : ℕ}
+    (hG : materialTwiceCappedGenus ∞ (univ : Set M) ≤ (G : ℕ∞)) :
+    (S.mapDiffeomorph e).carrier \ (S.mapDiffeomorph e).ambientBoundary =
+      e '' (S.carrier \ S.ambientBoundary) ∧
+    materialTwiceCappedGenus ∞ (univ : Set M₀) ≤ (G : ℕ∞) :=
+  ⟨S.mapDiffeomorph_carrier_sdiff_ambientBoundary e,
+   materialTwiceCappedGenus_le_of_diffeomorph_univ e hG⟩
+
+-- 10. Sign trichotomy and Green-function gradient flow diffeomorphism on the double.
+example {M : Type*} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+    [ChartedSpace Plane M] [IsManifold IP ∞ M]
+    {C : CollaredRegion M} [ConnectedSpace (DoubleE2 C)]
+    [TauCeti.FiniteCWType ↥C.SigmaBar] (hSigma_euler : TauCeti.eulerChar ↥C.SigmaBar = 1)
+    (S : C.SymmetricFlatMetricData) :
+    ((∀ x ∈ doubleHpos C, x ≠ S.xPos → x ∉ doubleFixSet C → greenFn S x < 0) ∧
+     (∀ x ∈ doubleHneg C, x ≠ S.xNeg → x ∉ doubleFixSet C → 0 < greenFn S x) ∧
+     (∀ x : DoubleE2 C, x ≠ S.xPos → x ≠ S.xNeg → (greenFn S x = 0 ↔ x ∈ doubleFixSet C))) ∧
+    (∃ (Ω : Set (DoubleE2 C)) (ε₀ : ℝ) (hΩ_open : IsOpen Ω),
+      letI : ChartedSpace ℂ ↥(Metric.ball (0 : ℂ) (Real.exp ε₀)) :=
+        TopologicalSpace.Opens.instChartedSpace (s := ⟨Metric.ball (0 : ℂ) (Real.exp ε₀), isOpen_ball⟩)
+      letI : ChartedSpace E2 ↥Ω :=
+        TopologicalSpace.Opens.instChartedSpace (s := ⟨Ω, hΩ_open⟩)
+      ∃ (Ψ : Diffeomorph IC I2 ↥(Metric.ball (0 : ℂ) (Real.exp ε₀)) ↥Ω ∞),
+      0 < ε₀ ∧
+      doubleHpos C ⊆ Ω ∧
+      S.xNeg ∉ Ω ∧
+      S.xPos ∈ Ω ∧
+      (Ψ ⟨0, mem_ball_self (Real.exp_pos ε₀)⟩).val = S.xPos ∧
+      (∀ x : ↥Ω, x.val ≠ S.xPos → ‖(Ψ.symm x).val‖ = Real.exp (greenFn S x.val)) ∧
+      (∀ x : ↥Ω, ‖(Ψ.symm x).val‖ = 1 ↔ x.val ∈ doubleFixSet C) ∧
+      (∀ x : ↥Ω, ‖(Ψ.symm x).val‖ < 1 ↔ x.val ∈ doubleHpos C \ doubleFixSet C)) :=
+  ⟨greenFn_sign_trichotomy hSigma_euler S, exists_greenFn_flow_diffeomorph hSigma_euler S⟩
+
+-- 11. Smooth Riemannian disk recognition agreeing on the outer collar (complex and plane forms).
+example {M : Type*} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+    [ChartedSpace Plane M] [IsManifold IP ∞ M]
+    (C : CollaredRegion M) [TauCeti.FiniteCWType ↥C.SigmaBar]
+    (hSigma_euler : TauCeti.eulerChar ↥C.SigmaBar = 1) :
+    (letI : ChartedSpace ℂ ↥(Metric.ball (0 : ℂ) (9 / 4)) :=
+      TopologicalSpace.Opens.instChartedSpace (s := ⟨Metric.ball (0 : ℂ) (9 / 4), Metric.isOpen_ball⟩)
+    ∃ Φ : Diffeomorph IP IC ↥C.U ↥(Metric.ball (0 : ℂ) (9 / 4)) ∞,
+      ∀ (w : ℂ) (hw : 2 ≤ ‖w‖ ∧ ‖w‖ < 9 / 4),
+        (Φ ⟨C.ψ w, C.hψ_maps ⟨by linarith [hw.1], hw.2⟩⟩).val = w) ∧
+    (let hD_open : IsOpen {p : Plane | ‖Complex.equivRealProdCLM.symm p‖ < 9 / 4} :=
+      isOpen_lt (continuous_norm.comp Complex.equivRealProdCLM.symm.continuous) continuous_const
+    letI : ChartedSpace Plane ↥{p : Plane | ‖Complex.equivRealProdCLM.symm p‖ < 9 / 4} :=
+      TopologicalSpace.Opens.instChartedSpace (s := ⟨{p : Plane | ‖Complex.equivRealProdCLM.symm p‖ < 9 / 4}, hD_open⟩)
+    ∃ Φ : Diffeomorph IP IP ↥C.U ↥{p : Plane | ‖Complex.equivRealProdCLM.symm p‖ < 9 / 4} ∞,
+      ∀ (w : ℂ) (hw : 2 ≤ ‖w‖ ∧ ‖w‖ < 9 / 4),
+        (Φ ⟨C.ψ w, C.hψ_maps ⟨by linarith [hw.1], hw.2⟩⟩).val = Complex.equivRealProdCLM w) :=
+  ⟨C.exists_diffeomorph_ball_complex_agreeing_on_outerCollar hSigma_euler,
+   C.exists_diffeomorph_ball_plane_agreeing_on_outerCollar hSigma_euler⟩
+
+-- 12. Global conformal uniformization on a punctured disc end.
+example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {f : P2 → E} {c : E} {r_end A₀ : ℝ}
+    (hr_end : 0 < r_end) (hA₀ : 0 ≤ A₀)
+    (hf_smooth : ContDiffOn ℝ ∞ f (ball (0 : P2) 1 \ {0}))
+    (hf_imm : ∀ x ∈ ball (0 : P2) 1 \ {0}, Injective (fderiv ℝ f x))
+    (hf_rad : ∀ x ∈ ball (0 : P2) 1 \ {0}, ‖f x - c‖ = r_end * ‖x‖)
+    (harea : ∀ r ∈ Ioo (0 : ℝ) 1,
+      ∫⁻ x in ball (0 : P2) r \ {0}, ENNReal.ofReal (pbAreaDensity f x) ≤
+        ENNReal.ofReal (A₀ * r ^ 2)) :
+    let r₀ : ℝ := 1 / 2
+    let punctured : Set ℂ := ball (0 : ℂ) 1 \ {0}
+    ∃ (v : P2 → ℝ) (Ψ : ℂ → P2),
+      ContDiffOn ℝ ∞ v (annulusOpen 0 r₀ : Set P2) ∧
+      (∀ x ∈ (annulusOpen 0 r₀ : Set P2), 0 < v x) ∧
+      ContDiffOn ℝ ∞ Ψ punctured ∧
+      BijOn Ψ punctured (annulusOpen 0 r₀ : Set P2) ∧
+      (∀ w ∈ punctured, Bijective (fderiv ℝ Ψ w)) ∧
+      (∀ w ∈ punctured, ‖w‖ = Real.exp (-v (Ψ w))) ∧
+      ContDiffOn ℝ ∞ (f ∘ Ψ) punctured ∧
+      (∀ w ∈ punctured,
+        ‖fderiv ℝ (f ∘ Ψ) w 1‖ = ‖fderiv ℝ (f ∘ Ψ) w Complex.I‖ ∧
+        ⟪fderiv ℝ (f ∘ Ψ) w 1, fderiv ℝ (f ∘ Ψ) w Complex.I⟫_ℝ = 0 ∧
+        Injective (fderiv ℝ (f ∘ Ψ) w)) ∧
+      IntegrableOn (fun w : ℂ ↦ ‖fderiv ℝ (f ∘ Ψ) w‖ ^ 2) (ball (0 : ℂ) (3 / 4)) ∧
+      Tendsto (f ∘ Ψ) (𝓝[≠] 0) (𝓝 c) ∧
+      Tendsto Ψ (𝓝[≠] 0) (𝓝 0) ∧
+      (∀ ρ_in ∈ Ioo (0 : ℝ) r₀, ∃ ρ_out ∈ Ioo (0 : ℝ) 1,
+        ∀ w ∈ punctured, ‖Ψ w‖ ≤ ρ_in → ‖w‖ ≤ ρ_out) :=
+  exists_conformal_uniformization_on_punctured_disc hr_end hA₀ hf_smooth hf_imm hf_rad harea
+
+-- 13. Non-vacuity witness for false branch points (`z ↦ (z², 0)` at `0`).
+example :
+    let f : Plane → EuclideanSpace ℝ (Fin 3) :=
+      fun p ↦ WithLp.toLp 2 ![p.1 ^ 2 - p.2 ^ 2, 2 * p.1 * p.2, 0]
+    IsBranchPoint f (0, 0) ∧ IsFalseBranchPoint f (0, 0) ∧ ¬ IsTrueBranchPoint f (0, 0) :=
+  let h := isFalseBranchPoint_complexSq_zero
+  ⟨h.1, h, fun ht ↦ ht.2 h.2⟩
+
+-- 14. Global conformal puncture-filling branched shrinker (eq. (5), branch locus, Theorem 1(ii)).
+universe uM uE in
+example {M : Type uM} {E : Type uE}
+    [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+    [ChartedSpace Plane M] [IsManifold IP ∞ M] [MeasurableSpace M] [BorelSpace M] [Nonempty M]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E]
+    {F : ℝ × M → E} {μ : ℝ → Measure M} {ν : ℝ → Measure E} {y_bu : E} {T : ℝ}
+    {m_bu : ℝ → Measure E} {k_seq t_seq : ℕ → ℝ}
+    {S : ℕ → ProperImmersedSurfaceSlice M E}
+    {W : Measure (SurfaceVarifoldPoint E)} {Λ : Measure E} [Λ.Regular]
+    {A_tan : Set E} {θ : E → ℝ} {τ_tan : A_tan → SurfacePlane E}
+    {P_tan : ℝ → E → SurfacePlane E} {d C : ℝ} {B_fn : ℝ → ℝ}
+    {Q : Set E} {ε : ℝ}
+    (h : HasIntegralGaussianBlowup m_bu y_bu T ν W A_tan θ τ_tan P_tan d)
+    (hsel : HasGaussianBlowupSelection F μ y_bu T k_seq t_seq S W (ν (-1)) Λ C B_fn)
+    (hQ : HasCurvatureConcentrationSet S Λ (ν (-1)).support Q ε B_fn)
+    (D : UnconditionalShrinkerAtlasData M E S W ν θ Q) :
+    letI : ChartedSpace ℂ D.atlas.manifold := atlasChartedSpaceComplex D.atlas
+    letI : ChartedSpace Plane D.atlas.manifold :=
+      @chartedSpacePlaneOfComplex D.atlas.manifold _ (atlasChartedSpaceComplex D.atlas)
+    ∃ (ι : Type uE) (φ : ι → 𝔻* → D.atlas.manifold) (c : ι → E)
+      (hφ_emb : ∀ i, IsOpenEmbedding (φ i)),
+      let X := PunctureFilling φ
+      letI : ChartedSpace ℂ X := PunctureFilling.chartedSpace hφ_emb
+      letI : ChartedSpace Plane X := @chartedSpacePlaneOfComplex X _ (PunctureFilling.chartedSpace hφ_emb)
+      let θ_map : X → E := PunctureFilling.extend D.atlas.immersion c
+      (∀ i, PunctureFilling.puncturedDiscChart (hφ_emb i) ∈
+        IsManifold.maximalAtlas IC ∞ D.atlas.manifold) ∧
+      T2Space X ∧
+      SecondCountableTopology X ∧
+      IsManifold IC ∞ X ∧
+      IsManifold IP ∞ X ∧
+      (∀ i, c i ∈ Q) ∧
+      (Q ⊆ range c) ∧
+      (∀ q ∈ Q, {i : ι | c i = q}.Finite) ∧
+      ContMDiff IC 𝓘(ℝ, E) ∞ θ_map ∧
+      ContMDiff IP 𝓘(ℝ, E) ∞ θ_map ∧
+      IsProperMap θ_map ∧
+      range θ_map = (ν (-1)).support ∧
+      θ_map ⁻¹' Q = range (PunctureFilling.center φ) ∧
+      IsClosed (θ_map ⁻¹' Q) ∧
+      IsDiscrete (θ_map ⁻¹' Q) ∧
+      (∀ x : X, ∃ e ∈ IsManifold.maximalAtlas IC ∞ X,
+        x ∈ e.source ∧
+        ContDiffOn ℝ ∞ (θ_map ∘ e.symm) e.target ∧
+        (∀ w ∈ e.target,
+          ‖fderiv ℝ (θ_map ∘ e.symm) w 1‖ = ‖fderiv ℝ (θ_map ∘ e.symm) w Complex.I‖ ∧
+          ⟪fderiv ℝ (θ_map ∘ e.symm) w 1, fderiv ℝ (θ_map ∘ e.symm) w Complex.I⟫_ℝ = 0 ∧
+          Δ (θ_map ∘ e.symm) w + (1 / 2 : ℝ) •
+            (‖fderiv ℝ (θ_map ∘ e.symm) w 1‖ ^ 2 • (θ_map ∘ e.symm) w -
+              ⟪(θ_map ∘ e.symm) w, fderiv ℝ (θ_map ∘ e.symm) w 1⟫_ℝ •
+                fderiv ℝ (θ_map ∘ e.symm) w 1 -
+              ⟪(θ_map ∘ e.symm) w, fderiv ℝ (θ_map ∘ e.symm) w Complex.I⟫_ℝ •
+                fderiv ℝ (θ_map ∘ e.symm) w Complex.I) = 0)) ∧
+      (∀ x ∈ (univ : Set X) \ (θ_map ⁻¹' Q),
+        Injective (mfderiv IP 𝓘(ℝ, E) θ_map x) ∧ Injective (mfderiv IC 𝓘(ℝ, E) θ_map x)) ∧
+      branchLocus θ_map ⊆ θ_map ⁻¹' Q ∧
+      IsClosed (branchLocus θ_map) ∧
+      IsDiscrete (branchLocus θ_map) ∧
+      θ_map '' branchLocus θ_map ⊆ Q ∧
+      (∀ x : X, IsBranchPoint θ_map x ↔ IsFalseBranchPoint θ_map x ∨ IsTrueBranchPoint θ_map x) ∧
+      (∀ x : X, ¬ (IsFalseBranchPoint θ_map x ∧ IsTrueBranchPoint θ_map x)) ∧
+      θ_map '' {x : X | IsFalseBranchPoint θ_map x} ⊆ Q ∧
+      θ_map '' {x : X | IsTrueBranchPoint θ_map x} ⊆ Q ∧
+      (∀ z ∈ (ν (-1)).support \ Q,
+        (θ_map ⁻¹' {z}).Finite ∧ (Nat.card (θ_map ⁻¹' {z}) : ℝ) = θ z) ∧
+      (∀ s < 0, (ν s).support = range (fun x : X ↦ Real.sqrt (-s) • θ_map x)) ∧
+      (∀ (U : Set E) (_ : IsOpen U), U ⊆ Qᶜ →
+        ∃ (hV₁ : IsOpen (D.atlas.immersion ⁻¹' U)) (hV₂ : IsOpen (θ_map ⁻¹' U)),
+          letI : ChartedSpace Plane ↥(D.atlas.immersion ⁻¹' U) :=
+            TopologicalSpace.Opens.instChartedSpace (s := ⟨D.atlas.immersion ⁻¹' U, hV₁⟩)
+          letI : ChartedSpace Plane ↥(θ_map ⁻¹' U) :=
+            TopologicalSpace.Opens.instChartedSpace (s := ⟨θ_map ⁻¹' U, hV₂⟩)
+          Nonempty (Diffeomorph IP IP ↥(D.atlas.immersion ⁻¹' U) ↥(θ_map ⁻¹' U) ∞)) :=
+  exists_conformal_punctureFilling_branched_shrinker h hsel hQ D
+
 -- `assert_no_sorry` checks on all public foundation endpoints.
 assert_no_sorry LeanGeometry.Ilmanen1995.branchedConcentrationThreshold
 assert_no_sorry LeanGeometry.Ilmanen1995.branchedConcentrationCountConstant
@@ -210,5 +393,25 @@ assert_no_sorry LeanGeometry.Ilmanen1995.exists_harmonic_potential_on_punctured_
 assert_no_sorry LeanGeometry.Ilmanen1995.exists_smooth_isothermal_chart_at
 assert_no_sorry LeanGeometry.Ilmanen1995.exists_smooth_conformal_chart_at
 assert_no_sorry LeanGeometry.Ilmanen1995.unconditional_materialTwiceCappedGenus_punctureFilling_le
+assert_no_sorry LeanGeometry.Ilmanen1995.exists_type0_smooth_surface_equiv
+assert_no_sorry LeanGeometry.Ilmanen1995.CompactSmoothSubsurface.mapDiffeomorph_carrier_sdiff_ambientBoundary
+assert_no_sorry LeanGeometry.Ilmanen1995.materialTwiceCappedGenus_le_of_diffeomorph_univ
+assert_no_sorry LeanGeometry.Ilmanen1995.HasGaussianBlowupSelection.pullback
+assert_no_sorry LeanGeometry.Ilmanen1995.greenFn_sign_trichotomy
+assert_no_sorry LeanGeometry.Ilmanen1995.exists_greenFn_flow_diffeomorph
+assert_no_sorry LeanGeometry.Ilmanen1995.CollaredRegion.exists_diffeomorph_ball_complex_agreeing_on_outerCollar
+assert_no_sorry LeanGeometry.Ilmanen1995.CollaredRegion.exists_diffeomorph_ball_plane_agreeing_on_outerCollar
+assert_no_sorry LeanGeometry.Ilmanen1995.polarHarmonicConj
+assert_no_sorry LeanGeometry.Ilmanen1995.harmonicConjExp
+assert_no_sorry LeanGeometry.Ilmanen1995.exists_harmonic_conjugate_exp
+assert_no_sorry LeanGeometry.Ilmanen1995.exists_conformal_uniformization_on_punctured_disc
+assert_no_sorry LeanGeometry.Ilmanen1995.exists_conformal_punctured_disc_ends
+assert_no_sorry LeanGeometry.Ilmanen1995.IsBranchPoint
+assert_no_sorry LeanGeometry.Ilmanen1995.branchLocus
+assert_no_sorry LeanGeometry.Ilmanen1995.IsLocallySmoothImageAt
+assert_no_sorry LeanGeometry.Ilmanen1995.IsFalseBranchPoint
+assert_no_sorry LeanGeometry.Ilmanen1995.IsTrueBranchPoint
+assert_no_sorry LeanGeometry.Ilmanen1995.isFalseBranchPoint_complexSq_zero
+assert_no_sorry LeanGeometry.Ilmanen1995.exists_conformal_punctureFilling_branched_shrinker
 
 end LeanGeometryTests.IlmanenTheorem1Foundations

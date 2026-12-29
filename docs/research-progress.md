@@ -1055,9 +1055,9 @@ The local lock and project skills passed verification. The strict build complete
 
 **Remaining work.** The next step is to localize R57–58's graph construction and interior regularity to each Vⱼ. We still need closed-disk diffeomorphisms, the estimate (23) at the prescribed scale, a common subsequence across balls and compatibility in (24), construction of a global surface from labels, conformal extension across punctures, a proper surjective branched immersion, global fiber counts in (ii), and punctured exhaustion and transfer of genus in (iii). Theorems 1, 2 and 4 remain incompletely formalized. Theorem 3 was unchanged.
 
-### 2026-12-29 · Staged milestone pause on `ilmanen/rework-theorems-1-2-4-r63` (Theorems 2, 3 `[1, R]`, 4, R63, Theorem 1 foundations)
+### 2026-12-29 · Staged milestone pause (batch 2) on `ilmanen/rework-theorems-1-2-4-r63` (Theorems 2, 3 `[1, R]`, 4, R63, Theorem 1 Track A & Disk Recognition)
 
-All rework on `ilmanen/rework-theorems-1-2-4-r63` (forked from `upstream/main` at `9e547bf3`) is paused cleanly before opening a PR. All claims remain **unfrozen** pending independent `Model: "pro"` (`carbon-high`) source review Steps 2–3 against the locked Step 1 expectation. See the full checklist, unresolved mathematical bridges, quarantined drafts, pending remote CI cold root builds, and resumption entry point in [`papers/Ilmanen1995/README.md#staged-milestone-handoff-2026-12-29`](../papers/Ilmanen1995/README.md#staged-milestone-handoff-2026-12-29).
+All rework on `ilmanen/rework-theorems-1-2-4-r63` (forked from `upstream/main` at `9e547bf3`) is paused cleanly before opening a PR, with zero unverified drafts left in the repository. All claims remain **unfrozen** pending independent `Model: "pro"` (`carbon-high`) source review Steps 2–3 against the locked Step 1 expectation and author confirmation. See the full checklist, remaining bridges, external handoff artifact SHA-256s, pending remote CI cold root builds, and resumption entry point in [`papers/Ilmanen1995/README.md#staged-milestone-handoff-2026-12-29`](../papers/Ilmanen1995/README.md#staged-milestone-handoff-2026-12-29).
 
 - **Completed milestone commits**:
   - `3595ed3e`: Theorem 4 (`MeanCurvatureFlow.IntegralCurvature`, unrestricted `ℝ≥0∞` `ε = 0` and `EReal` `∀ ε > 0` plus local doubled-ball finite-genus real Bochner form).
@@ -1065,18 +1065,23 @@ All rework on `ilmanen/rework-theorems-1-2-4-r63` (forked from `upstream/main` a
   - `d9384718` & `985f7bd1`: uniform `D`-only threshold `branchedConcentrationThreshold` / `branchedConcentrationCountConstant`, Lemma 12 PDE bridge, 3D embedded regular locus, and 51 descriptive-named end-regularity and genus-transfer modules.
   - `9b72b99a`: Theorem 2 (`MeanCurvatureFlow.TangentFlow.EmbeddedSmoothness`, slicewise-proper, compact, and pre-singular controlled noncompact regimes plus prescribed weak-limit companions).
   - `0ac4f51c`: Theorem 3 eq. (10) on the exact printed `[1, R]` area-ratio interval (`correctedLocalCurvatureEstimate_of_smoothImmersion_Icc`, closing Open Question F1; `0 < ε ≤ 1` range correction preserved; 54 declarations clean).
-  - `2173b63d`, `b9186f23`, `bb3ef1e1`: Theorem 1 foundation modules registered in `LeanGeometry/Ilmanen1995.lean` (`GulliverRemovablePuncture`, `HarmonicAnnularEnds` Secs 1–5b with 32 `public` declarations, `SmoothCircleDiskExtension`, `SmoothRiemannianDiskDouble` with `planeToE2` renamed to `doublePlaneToE2`, `SmoothRiemannianDiskRecognition` Secs A–C2).
-- **Warm verification at pause (no local cold root builds)**:
-  - All 37 warm targets built with `lake build --wfail` (0 warnings, 0 errors): `LeanGeometry.Ilmanen1995`, the 4 public topic wrappers, all 21 non-root `Ilmanen*` tests (including `IlmanenTheorem1Foundations`), and all 11 non-root affected topic callers.
-  - `python3 scripts/check_imports.py`: `1,906` library modules and `357` test modules clean.
+  - `2173b63d`, `b9186f23`, `bb3ef1e1`, `4197ab13`: Theorem 1 foundation modules registered in `LeanGeometry/Ilmanen1995.lean` (`GulliverRemovablePuncture`, `HarmonicAnnularEnds`, `SmoothCircleDiskExtension`, `SmoothRiemannianDiskDouble` with `planeToE2` renamed to `doublePlaneToE2`, `SmoothRiemannianDiskRecognition`) and batch 1 client tests (`IlmanenTheorem1Foundations`).
+  - `596496dc`: exposed 15 helpers in `HarmonicAnnularEnds` and added verified `SecondCountableManifoldShrink` (`757` lines; `402` decls clean with rebuilt `HarmonicAnnularEnds`).
+  - `f02fb81b`: verified `SmoothRiemannianDiskFlow` (`5,884` lines, `11,180` jobs, 0 warnings, `225` decls clean; retired `SmoothRiemannianDiskFlow_draft.lean`).
+  - `7a2c3b68`: verified `ConformalAnnularEnds` (`7,836` lines, `13,319` jobs, 0 warnings, `254` decls clean).
+  - `0085b5d8`: verified `ConformalPunctureFilling` (`1,187` lines, `13,511` jobs, 0 warnings, `48` decls clean — completing Track A across 21,999 lines: `IsBranchPoint`, `branchLocus`, `IsLocallySmoothImageAt`, `IsFalseBranchPoint`, `IsTrueBranchPoint`, `isFalseBranchPoint_complexSq_zero`, `exists_conformal_punctureFilling_branched_shrinker`).
+  - `970b47fc`: verified `SmoothRiemannianDiskCollar` (`2,832` lines, `11,182` jobs, 0 warnings, `218` decls clean — completing Disk Recognition: `CollaredRegion.exists_diffeomorph_ball_complex_agreeing_on_outerCollar`, `CollaredRegion.exists_diffeomorph_ball_plane_agreeing_on_outerCollar`).
+- **Warm verification at batch 2 pause (no local cold root builds)**:
+  - All 37 warm targets built with `lake build --wfail` (`14,927` jobs, 0 warnings, 0 errors): `LeanGeometry.Ilmanen1995`, the 4 public topic wrappers, all 21 non-root `Ilmanen*` tests (including expanded `IlmanenTheorem1Foundations` with 14 explicit examples + 40 `assert_no_sorry`), and all 11 non-root affected topic callers.
+  - `python3 scripts/check_imports.py`: `1,911` library modules and `357` test modules clean.
   - `python3 scripts/check_dependency_lock.py`: `leanprover/lean4:v4.36.0` with 15 locked Lake packages; no pinned files touched.
   - Isolated `check_knowledge_map.py` on the 4 public topic wrappers: `6` topic entries through `4` built imports clean.
-  - Joint transitive axiom audit (`LeanGeometry.Ilmanen1995` + the 4 public topic wrappers): **`18,881` declarations (`11,967` private) in `1,048` modules**, strictly `[Quot.sound, Classical.choice, propext]`, `Bad: #[]`.
+  - Warm `test/independent/IlmanenFlowAxioms.lean` (over `LeanGeometry.Ilmanen1995` + the 4 public topic wrappers): **`19,699` declarations (`12,649` private) in `1,049` modules**, strictly `[Quot.sound, Classical.choice, propext]`.
+  - Joint transitive axiom audit (`LeanGeometry.Ilmanen1995` + the 4 public topic wrappers, all `LeanGeometry.*` prefixes): **`19,969` declarations (`12,730` private) in `1,072` modules**, strictly `[Quot.sound, Classical.choice, propext]`, `Bad: #[]`.
 - **Remaining work (deferred at pause)**:
-  - Track A: `ConformalAnnularEnds.lean` (Secs 5c–6 global annular `𝔻*` conformal uniformization) → `ConformalPunctureFilling.lean` (global `C^∞` conformal branched immersion across punctures via `gulliver_removable_puncture`, branch-locus predicates, regular fiber count).
-  - Track B: apply the 4 documented 1-line fixes + `doublePlaneToE2` rename in quarantined `SmoothRiemannianDiskFlow_draft.lean` (8,432 lines, 0 `sorry`, lines 1–5074 clean) → `ExcisedSliceDiffeomorphism.lean`.
-  - Milestone 4B: `Theorem1BranchedShrinker.lean`, `MeanCurvatureFlow/TangentFlow/BranchedShrinker.lean`, `IlmanenTheorem1.lean`, `IlmanenRootCompat.lean`.
-  - Remote CI: cold root builds (`+LeanGeometry`, `+LeanGeometryTests`, 10 root-importing tests including `IlmanenFlow`), `ci_project.sh .`, `LibraryAxioms.lean`, `IlmanenFlowAxioms.lean`, full `check_knowledge_map.py`, independent `pro` source review Steps 2–3, and `check_contribution.py --base upstream/main`.
+  - `LeanGeometry/Ilmanen1995/ExcisedSliceDiffeomorphism.lean` (6-step blueprint in `scratch/track_b_handoff_notes.md`, not started).
+  - Final Theorem 1 assembly: `Theorem1BranchedShrinker.lean`, `MeanCurvatureFlow/TangentFlow/BranchedShrinker.lean`, `IlmanenTheorem1.lean`, `IlmanenRootCompat.lean`.
+  - Remote CI: cold root builds (`+LeanGeometry`, `+LeanGeometryTests`, 10 root-importing tests including `IlmanenFlow`), `ci_project.sh .`, `LibraryAxioms.lean`, full `IlmanenFlowAxioms.lean`, full `check_knowledge_map.py`, independent `Model: "pro"` source review Steps 2–3, and `check_contribution.py --base upstream/main`.
 
 ## Tosatti's KAWA lectures
 

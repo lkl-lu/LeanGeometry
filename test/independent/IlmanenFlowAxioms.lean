@@ -507,6 +507,22 @@ library, including the geometric prerequisites and private declarations. -/
 #print axioms LeanGeometry.Ilmanen1995.laplacian_greenCorrection_comp_zPos_symm
 #print axioms LeanGeometry.Ilmanen1995.exists_harmonic_conjugate_ball
 #print axioms LeanGeometry.Ilmanen1995.exists_smooth_isothermal_chart
+#print axioms LeanGeometry.Ilmanen1995.exists_harmonic_potential_on_punctured_disc
+#print axioms LeanGeometry.Ilmanen1995.exists_smooth_isothermal_chart_at
+#print axioms LeanGeometry.Ilmanen1995.exists_smooth_conformal_chart_at
+#print axioms LeanGeometry.Ilmanen1995.exists_harmonic_conjugate_exp
+#print axioms LeanGeometry.Ilmanen1995.exists_conformal_uniformization_on_punctured_disc
+#print axioms LeanGeometry.Ilmanen1995.exists_conformal_punctured_disc_ends
+#print axioms LeanGeometry.Ilmanen1995.isFalseBranchPoint_complexSq_zero
+#print axioms LeanGeometry.Ilmanen1995.exists_conformal_punctureFilling_branched_shrinker
+#print axioms LeanGeometry.Ilmanen1995.greenFn_sign_trichotomy
+#print axioms LeanGeometry.Ilmanen1995.exists_greenFn_flow_diffeomorph
+#print axioms LeanGeometry.Ilmanen1995.CollaredRegion.exists_diffeomorph_ball_complex_agreeing_on_outerCollar
+#print axioms LeanGeometry.Ilmanen1995.CollaredRegion.exists_diffeomorph_ball_plane_agreeing_on_outerCollar
+#print axioms LeanGeometry.Ilmanen1995.exists_type0_smooth_surface_equiv
+#print axioms LeanGeometry.Ilmanen1995.CompactSmoothSubsurface.mapDiffeomorph_carrier_sdiff_ambientBoundary
+#print axioms LeanGeometry.Ilmanen1995.materialTwiceCappedGenus_le_of_diffeomorph_univ
+#print axioms LeanGeometry.Ilmanen1995.HasGaussianBlowupSelection.pullback
 
 open Lean Elab Command
 

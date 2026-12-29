@@ -39,17 +39,21 @@ shrinker test class. Follow actual applications when deciding which lemmas to ex
   earlier `(0, R]` interface via `correctedLocalCurvatureEstimate_of_smoothImmersion_via_Icc`.
   The `0 < ε ≤ 1` range correction remains required.
 - For [PR #29](https://github.com/FilSid/LeanGeometry/pull/29), active rework
-  is **paused at a staged milestone (2026-12-29)** on branch
+  is **paused at a staged milestone (2026-12-29, batch 2)** on branch
   `ilmanen/rework-theorems-1-2-4-r63` (no PR opened yet; claims unfrozen pending
   final `Model: "pro"` source review). Theorems 3 (`[1, R]`, F1 closed in
   `0ac4f51c`), 4 (`3595ed3e`), R63 (`e1adf84b`), 2 (`9b72b99a`), and Theorem 1
-  foundations (`2173b63d`, `b9186f23`, `bb3ef1e1`) pass all 37 warm targets and
-  the joint transitive axiom audit (`18,881` declarations, `11,967` private,
-  `1,048` modules, strictly `[Quot.sound, Classical.choice, propext]`). See the
+  Track A, Disk Recognition & Universe Shrinking (`2173b63d`, `b9186f23`,
+  `bb3ef1e1`, `596496dc`, `f02fb81b`, `7a2c3b68`, `0085b5d8`, `970b47fc`) pass
+  all 37 warm targets (`14,927` jobs, 0 warnings), `check_imports.py` (`1,911`
+  library / `357` test modules), warm `IlmanenFlowAxioms.lean` (`19,699`
+  declarations, `12,649` private, `1,049` modules), and the joint transitive
+  axiom audit (`19,969` declarations, `12,730` private, `1,072` modules,
+  strictly `[Quot.sound, Classical.choice, propext]`). See the
   [Ilmanen (1995) staged milestone handoff](../papers/Ilmanen1995/README.md#staged-milestone-handoff-2026-12-29)
-  for remaining Theorem 1 bridges, quarantined scratch drafts, pending remote
-  CI cold root builds, and the resumption entry point. The historical PR #29
-  branch remains untouched.
+  for remaining `ExcisedSliceDiffeomorphism.lean` and final Theorem 1 assembly,
+  external scratch handoff notes, pending remote CI cold root builds, and the
+  resumption entry point. The historical PR #29 branch remains untouched.
 
 ## Three lines of work
 
