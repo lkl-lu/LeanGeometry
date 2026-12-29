@@ -32,13 +32,12 @@ shrinker test class. Follow actual applications when deciding which lemmas to ex
 
 **Open questions from review.**
 
-- Recheck [Theorem 3, equation (10)](../papers/Ilmanen1995/README.md#corrected-theorem-3)
-  for a result using only area control at radii `1 ≤ s ≤ R`. If absent,
-  try restricting the radial estimate, then pass through absorption, the
-  proper case and relative ball exhaustion to the public entry. Test a
-  client with just that interval, `ε = 1`, open-ball endpoints and an
-  infinite upper bound. Recover the old interface from the stronger one.
-  Keep the scope correction in P7.1a distinct from this open proof (F1).
+- **F1 (closed on branch `ilmanen/rework-theorems-1-2-4-r63`)**: [Theorem 3, equation (10)](../papers/Ilmanen1995/README.md#corrected-theorem-3)
+  now uses only the printed area-ratio interval `1 ≤ S ≤ R` via
+  `correctedLocalCurvatureEstimate_of_smoothImmersion_Icc` in
+  `LeanGeometry.Geometry.Submanifold.CurvatureEstimate`, recovering the
+  earlier `(0, R]` interface via `correctedLocalCurvatureEstimate_of_smoothImmersion_via_Icc`.
+  The `0 < ε ≤ 1` range correction remains required.
 - For [PR #29](https://github.com/FilSid/LeanGeometry/pull/29), active rework
   is tracked in the [Ilmanen (1995) dynamic roadmap](../papers/Ilmanen1995/README.md#dynamic-roadmap-and-current-task)
   on branch `ilmanen/rework-theorems-1-2-4-r63` (covering Theorems 1, 2, 3

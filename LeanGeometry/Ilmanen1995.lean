@@ -123,6 +123,7 @@ public import LeanGeometry.Ilmanen1995.PunctureRemovalInteriorExcision
 public import LeanGeometry.Ilmanen1995.PunctureRemovalSubsurfaceHomology
 public import LeanGeometry.Ilmanen1995.PunctureRemovalSubsurfacePush
 public import LeanGeometry.Ilmanen1995.SmoothOneManifoldCircles
+public import LeanGeometry.Ilmanen1995.AnnularLocalCurvatureEstimate
 public import LeanGeometry.Ilmanen1995.NoncompactEmbeddedPreservation
 public import LeanGeometry.Ilmanen1995.Theorem2EmbeddedSmoothness
 

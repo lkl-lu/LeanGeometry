@@ -8,7 +8,7 @@ tracks follow-up questions about equation (10) and partial results.
 ## Corrected Theorem 3
 
 Import `LeanGeometry.Geometry.Submanifold.CurvatureEstimate`.
-Equation (10) on p. 6 bounds $(1-\varepsilon)$ times the integral of $\lVert A\rVert^2$ on the unit ball using the mean curvature energy, genus and area ratio on the larger ball. Our [area ratio](../../LeanGeometry/Ilmanen1995/SmoothMaterialLocalCurvatureEstimate.lean#L43-L46) takes the supremum of $\mu(F^{-1}(B_s(y)))/(\pi s^2)$ over $0\lt s\le R$. The printed definition of $D'$ below (10) uses $1\le s\le R$. Including smaller radii may enlarge the right-hand side. The [finite chart estimate](../../LeanGeometry/Ilmanen1995/RelativeLocalCurvatureEstimate.lean#L43-L48) likewise assumes area control at all positive radii up to $R$. A proof with just the printed interval remains [open](../../roadmap/gmt-and-mcf.md#open-research-directions).
+Equation (10) on p. 6 bounds $(1-\varepsilon)$ times the integral of $\lVert A\rVert^2$ on the unit ball using the mean curvature energy, genus and area ratio on the larger ball. The printed definition of $D'$ below (10) uses $1\le s\le R$. [`AnnularLocalCurvatureEstimate`](../../LeanGeometry/Ilmanen1995/AnnularLocalCurvatureEstimate.lean) proves the estimate on this exact printed interval $[1, R]$ (`correctedLocalCurvatureEstimate_of_smoothImmersion_Icc`, `correctedLocalCurvatureEstimate_Icc`, `correctedLocalCurvatureEstimate_extended_Icc`), closing Open Question F1, and recovers the earlier $(0, R]$ interface via `correctedLocalCurvatureEstimate_of_smoothImmersion_via_Icc`. The earlier [area ratio](../../LeanGeometry/Ilmanen1995/SmoothMaterialLocalCurvatureEstimate.lean#L43-L46) takes the supremum of $\mu(F^{-1}(B_s(y)))/(\pi s^2)$ over $0\lt s\le R$ and is preserved for compatibility.
 
 The proof retains the constants and component correction for **$0\lt \varepsilon\le 1$**.
 The printed range $\varepsilon\gt 0$ fails on the flat open disk for $R=2$ and $\varepsilon=13$. See the [calculation and sign issue](../../docs/research-progress.md#ilmanen-1995--corrected-theorem-3).
@@ -18,9 +18,12 @@ The correction counts components of the **whole surface** meeting the unit ball.
 
 | Declaration in `LeanGeometry.Ilmanen1995` | Scope |
 | --- | --- |
-| [`correctedLocalCurvatureEstimate_of_smoothImmersion`](../../LeanGeometry/Ilmanen1995/SmoothMaterialLocalCurvatureEstimate.lean#L113) | Constructs the geometric data from the immersion. Moves the finite component correction to the left to allow extended nonnegative integrals. |
-| [`RelativeImmersedSurfaceSlice.correctedLocalCurvatureEstimate`](../../LeanGeometry/Ilmanen1995/RelativeLocalCurvatureEstimate.lean#L43) | Real-valued chart version under finite bounds on energy, area ratio and capped genus. |
-| [`RelativeImmersedSurfaceSlice.correctedLocalCurvatureEstimate_extended`](../../LeanGeometry/Ilmanen1995/RelativeLocalCurvatureEstimate.lean#L91) | Extended chart version. |
+| [`correctedLocalCurvatureEstimate_of_smoothImmersion_Icc`](../../LeanGeometry/Ilmanen1995/AnnularLocalCurvatureEstimate.lean) | Constructs the geometric data from the immersion using only the printed area-ratio interval $[1, R]$ (`materialImmersionAnnularAreaRatio`). |
+| [`correctedLocalCurvatureEstimate_Icc`](../../LeanGeometry/Ilmanen1995/AnnularLocalCurvatureEstimate.lean) | Real-valued chart version using only `[1, R]` area control. |
+| [`correctedLocalCurvatureEstimate_extended_Icc`](../../LeanGeometry/Ilmanen1995/AnnularLocalCurvatureEstimate.lean) | Extended chart version using only `[1, R]` area control. |
+| [`correctedLocalCurvatureEstimate_of_smoothImmersion`](../../LeanGeometry/Ilmanen1995/SmoothMaterialLocalCurvatureEstimate.lean#L113) | Earlier `(0, R]` interface preserved for compatibility (also recovered via `correctedLocalCurvatureEstimate_of_smoothImmersion_via_Icc`). |
+| [`RelativeImmersedSurfaceSlice.correctedLocalCurvatureEstimate`](../../LeanGeometry/Ilmanen1995/RelativeLocalCurvatureEstimate.lean#L43) | Real-valued chart version under finite bounds on energy, `(0, R]` area ratio and capped genus. |
+| [`RelativeImmersedSurfaceSlice.correctedLocalCurvatureEstimate_extended`](../../LeanGeometry/Ilmanen1995/RelativeLocalCurvatureEstimate.lean#L91) | Extended `(0, R]` chart version. |
 
 The [chart versions](../../LeanGeometry/Ilmanen1995/RelativeImmersedSurfaceSlice.lean#L27) require nonempty material because they supply inverse maps. Equation (9) is used on regular spherical cuts. The reviewed scope does not include a separate theorem for arbitrary compact immersions.
 [PR #5](https://github.com/FilSid/LeanGeometry/pull/5) · [Empty surface and disk clients](../../test/LeanGeometryTests/IlmanenSmoothImmersion.lean#L126-L156) · [Direct module](../../LeanGeometry/Ilmanen1995/SmoothMaterialLocalCurvatureEstimate.lean)
@@ -31,7 +34,7 @@ Branch: `ilmanen/rework-theorems-1-2-4-r63` (forked from `upstream/main` at `9e5
 
 ### Current task and critical path
 
-- **Current task**: Complete Theorem 3 printed `[1, R]` area-ratio upgrade (F1, coordinator Milestone 5B) in parallel with Track A (conformal puncture filling via Gulliver [G2]) and Track B (disk recognition and Theorem 1(iii) excised slice diffeomorphism), while the fresh `pro` (`carbon-high`) independent source reviewer records its pre-exposure expectation from the PDF.
+- **Current task**: Coordinate Track A (conformal puncture filling via Gulliver [G2]) and Track B (disk recognition and Theorem 1(iii) excised slice diffeomorphism) through completion while the fresh `pro` (`carbon-high`) independent source reviewer records its pre-exposure expectation from the PDF.
 - **Critical path**:
   1. `GulliverRemovablePuncture.lean` → `HarmonicAnnularEnds.lean` → `ConformalPunctureFilling.lean` (Track A)
   2. `SmoothCircleDiskExtension.lean` (built) → `SmoothRiemannianDiskRecognition.lean` → `ExcisedSliceDiffeomorphism.lean` (Track B)
@@ -41,7 +44,6 @@ Branch: `ilmanen/rework-theorems-1-2-4-r63` (forked from `upstream/main` at `9e5
   - Track A: remaining local tactic/typeclass errors in `GulliverRemovablePuncture.lean` (starting line 2204); `HarmonicAnnularEnds.lean` and `ConformalPunctureFilling.lean` pending.
   - Track B: 5 local tactic/typeclass errors in `SmoothRiemannianDiskRecognition.lean` (lines 1599–2034) plus Poisson/Morse/gradient-flow completion; `ExcisedSliceDiffeomorphism.lean` pending.
 - **Next Lean propositions to verify**:
-  - `LeanGeometry.Ilmanen1995.correctedLocalCurvatureEstimate_of_smoothImmersion_Icc` (Milestone 5B, removing `(0, 1)` area-ratio assumption in Theorem 3)
   - `LeanGeometry.Ilmanen1995.gulliver_removable_puncture` (Track A)
   - `LeanGeometry.Ilmanen1995.exists_smooth_collared_disk_diffeomorph` (Track B)
   - `LeanGeometry.Ilmanen1995.theorem1_slicewise_proper_flow_branched_shrinker` (Milestone 4B)
@@ -50,10 +52,10 @@ Branch: `ilmanen/rework-theorems-1-2-4-r63` (forked from `upstream/main` at `9e5
 
 | Result | Source passage | Public import | Key declaration(s) | Status | Reviewer | Remaining gap |
 | --- | --- | --- | --- | --- | --- | --- |
-| Theorem 3 (eq. (10)) | pp. 6, 8–11 (`0 < ε ≤ 1`, printed `D'` on `[1, R]`) | `Geometry.Submanifold.CurvatureEstimate` | `correctedLocalCurvatureEstimate_of_smoothImmersion` | Done for `(0, R]`; upgrading to `[1, R]` in Milestone 5B | Pending Step 2–3 (`pro`) | Eliminate `(0, 1)` area-ratio premise (F1) |
+| Theorem 3 (eq. (10)) | pp. 6, 8–11 (`0 < ε ≤ 1`, printed `D'` on `[1, R]`) | `Geometry.Submanifold.CurvatureEstimate` | `correctedLocalCurvatureEstimate_of_smoothImmersion_Icc`, `correctedLocalCurvatureEstimate_of_smoothImmersion` | Done (Milestone 5B: printed `[1, R]` area ratio, F1 closed!) | Pending Step 2–3 (`pro`) | Final root-compat & doc sync (`ε > 1` fails on flat open disk at `R = 2, ε = 13`) |
 | Theorem 4 (eq. (11)) | pp. 6, 11 | `MeanCurvatureFlow.IntegralCurvature` | `unrestricted_integral_curvature_of_slicewise_proper_flow`, `local_integral_curvature_of_slicewise_proper_flow` | Done (`3595ed3e`) | Pending Step 2–3 (`pro`) | Final root-compat & doc sync |
 | R63 local smooth unit-component graphs | pp. 22–23 | `MeanCurvatureFlow.TangentFlow.UnitComponents` | `HasIntegralGaussianBlowup.unit_component_smooth_graphs`, `quantitativeGraph_of_unitSmoothShrinkerGraphAt` | Done (`e1adf84b`; sharp local 3D `C_hess / (2 * r₀)` estimate) | Pending Step 2–3 (`pro`) | Uniform-scale eq. (23) not claimed |
-| Theorem 2 (3D embedded smoothness) | pp. 4, 27–28 | `MeanCurvatureFlow.TangentFlow.EmbeddedSmoothness` | `theorem2_compact_embedded_tangent_flow_smooth`, `theorem2_noncompact_embedded_tangent_flow_smooth`, `theorem2_slicewise_proper_embedded_tangent_flow_smooth` (+ prescribed weak-limit companions) | Done (Milestone 5) | Pending Step 2–3 (`pro`) | Noncompact uses explicit pre-singular control (`hData` or `hSep`); final root-compat & doc sync |
+| Theorem 2 (3D embedded smoothness) | pp. 4, 27–28 | `MeanCurvatureFlow.TangentFlow.EmbeddedSmoothness` | `theorem2_compact_embedded_tangent_flow_smooth`, `theorem2_noncompact_embedded_tangent_flow_smooth`, `theorem2_slicewise_proper_embedded_tangent_flow_smooth` (+ prescribed weak-limit companions) | Done (`9b72b99a`) | Pending Step 2–3 (`pro`) | Noncompact uses explicit pre-singular control (`hData` or `hSep`); final root-compat & doc sync |
 | Theorem 1 (eq. (5), (i)–(iii)) | pp. 3–4, 20–27, Lemma 12 & [G2] | `MeanCurvatureFlow.TangentFlow.BranchedShrinker` (planned) | `branchedConcentrationThreshold`, `unconditional_theorem1_punctureFilling`, `unconditional_materialTwiceCappedGenus_punctureFilling_le` | Partial (`d9384718`, `985f7bd1`); Track A & B in progress | Pending Step 2–3 (`pro`) | Conformal filling across punctures, eq. (5) everywhere on `X`, branch-locus predicates, Theorem 1(iii) `Y_k` diffeomorphisms, final assembly & tests |
 
 ### Completed milestone commits
@@ -62,7 +64,8 @@ Branch: `ilmanen/rework-theorems-1-2-4-r63` (forked from `upstream/main` at `9e5
 - `e1adf84b`: R63 unit-component smooth shrinker graphs, sharp local 3D graph bounds, and coincident tangent-plane test.
 - `d9384718`: Uniform `ε(D)` concentration threshold, regular shrinker atlas, Lemma 12 PDE bridge, and 3D embedded regular locus.
 - `985f7bd1`: All 51 descriptive-named end-regularity and genus-transfer modules (`14,065` jobs, 0 warnings, standard axioms only).
-- Milestone 5 (this commit): Theorem 2 (`NoncompactEmbeddedPreservation`, `Theorem2EmbeddedSmoothness`, `EmbeddedSmoothness`) and independent tests (`IlmanenTheorem2`).
+- `9b72b99a`: Theorem 2 (`NoncompactEmbeddedPreservation`, `Theorem2EmbeddedSmoothness`, `EmbeddedSmoothness`) and independent tests (`IlmanenTheorem2`, `17,647` decls clean).
+- Milestone 5B (this commit): Theorem 3 on the printed `[1, R]` area-ratio interval (`AnnularLocalCurvatureEstimate`, `IlmanenAnnularCurvatureEstimate`), closing Open Question F1.
 
 ## Partial results toward Theorem 1 and completed Theorems 2 and 4
 

@@ -467,6 +467,22 @@ library, including the geometric prerequisites and private declarations. -/
 #print axioms LeanGeometry.Ilmanen1995.theorem2_noncompact_embedded_tangent_flow_smooth_of_separation_at_infinity
 #print axioms LeanGeometry.Ilmanen1995.theorem2_prescribed_weak_blowup_noncompact_embedded_smooth_of_separation_at_infinity
 
+-- Ilmanen (1995), Theorem 3 on the printed [1, R] area-ratio interval (F1).
+#print axioms LeanGeometry.Ilmanen1995.lintegral_annulus_radial_weight_le_of_Icc
+#print axioms LeanGeometry.Ilmanen1995.lintegral_radial_cutoff_error_le_of_Icc
+#print axioms LeanGeometry.Ilmanen1995.integral_curvature_le_of_radial_absorption_Icc
+#print axioms LeanGeometry.Ilmanen1995.ProperImmersedSurfaceSlice.sharp_localCurvatureEstimate_of_ae_curvature_bound_Icc
+#print axioms LeanGeometry.Ilmanen1995.ProperImmersedSurfaceSlice.sharp_localCurvatureEstimate_Icc
+#print axioms LeanGeometry.Ilmanen1995.RelativeImmersedSurfaceSlice.annularAreaRatio
+#print axioms LeanGeometry.Ilmanen1995.RelativeImmersedSurfaceSlice.annularAreaRatio_le_radialAreaRatio
+#print axioms LeanGeometry.Ilmanen1995.RelativeImmersedSurfaceSlice.area_le_annularAreaRatio_toReal
+#print axioms LeanGeometry.Ilmanen1995.RelativeImmersedSurfaceSlice.correctedLocalCurvatureEstimate_Icc
+#print axioms LeanGeometry.Ilmanen1995.RelativeImmersedSurfaceSlice.correctedLocalCurvatureEstimate_extended_Icc
+#print axioms LeanGeometry.Ilmanen1995.materialImmersionAnnularAreaRatio
+#print axioms LeanGeometry.Ilmanen1995.materialImmersionAnnularAreaRatio_le_materialImmersionAreaRatio
+#print axioms LeanGeometry.Ilmanen1995.correctedLocalCurvatureEstimate_of_smoothImmersion_Icc
+#print axioms LeanGeometry.Ilmanen1995.correctedLocalCurvatureEstimate_of_smoothImmersion_via_Icc
+
 open Lean Elab Command
 
 run_cmd do
