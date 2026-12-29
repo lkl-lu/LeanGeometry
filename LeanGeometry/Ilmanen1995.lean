@@ -123,10 +123,12 @@ public import LeanGeometry.Ilmanen1995.PunctureRemovalInteriorExcision
 public import LeanGeometry.Ilmanen1995.PunctureRemovalSubsurfaceHomology
 public import LeanGeometry.Ilmanen1995.PunctureRemovalSubsurfacePush
 public import LeanGeometry.Ilmanen1995.SmoothOneManifoldCircles
+public import LeanGeometry.Ilmanen1995.NoncompactEmbeddedPreservation
+public import LeanGeometry.Ilmanen1995.Theorem2EmbeddedSmoothness
 
 /-! # Compatibility imports for the Ilmanen development
 
 This entry preserves the previously exposed results, including intermediate
-lemmas. Work on Theorems 1, 2 and 4 continues. See the paper index for the
-scope of each result. Use topic imports for new developments.
+lemmas. See `papers/Ilmanen1995/README.md` for the exact theorem coverage,
+active roadmap, and remaining work. Use topic imports for new developments.
 -/

@@ -449,6 +449,24 @@ library, including the geometric prerequisites and private declarations. -/
 #print axioms LeanGeometry.Ilmanen1995.unconditional_materialTwiceCappedGenus_punctureFilling_le
 #print axioms LeanGeometry.Ilmanen1995.unconditional_hasEmbeddedPuncturedDecomposition
 
+-- Ilmanen (1995), Theorem 2 (slicewise-proper, compact, and noncompact embedded 3D flows).
+#print axioms LeanGeometry.Ilmanen1995.noncompact_mcf_preserves_embeddedness_of_separation_at_infinity
+#print axioms LeanGeometry.Ilmanen1995.noncompact_mcf_preserves_embeddedness
+#print axioms LeanGeometry.Ilmanen1995.support_dilateAreaMeasure
+#print axioms LeanGeometry.Ilmanen1995.IsSmoothEmbeddedShrinkerAt.smooth_at_negative_time
+#print axioms LeanGeometry.Ilmanen1995.theorem2_of_punctured_decomposition_negative_time
+#print axioms LeanGeometry.Ilmanen1995.injective_slice_position_of_converging
+#print axioms LeanGeometry.Ilmanen1995.theorem2_blowup_regular_locus_negative_time
+#print axioms LeanGeometry.Ilmanen1995.theorem2_blowup_embedded_shrinker_smooth
+#print axioms LeanGeometry.Ilmanen1995.theorem2_slicewise_proper_embedded_tangent_flow_smooth
+#print axioms LeanGeometry.Ilmanen1995.theorem2_prescribed_weak_blowup_slicewise_embedded_smooth
+#print axioms LeanGeometry.Ilmanen1995.theorem2_compact_embedded_tangent_flow_smooth
+#print axioms LeanGeometry.Ilmanen1995.theorem2_prescribed_weak_blowup_compact_embedded_smooth
+#print axioms LeanGeometry.Ilmanen1995.theorem2_noncompact_embedded_tangent_flow_smooth
+#print axioms LeanGeometry.Ilmanen1995.theorem2_prescribed_weak_blowup_noncompact_embedded_smooth
+#print axioms LeanGeometry.Ilmanen1995.theorem2_noncompact_embedded_tangent_flow_smooth_of_separation_at_infinity
+#print axioms LeanGeometry.Ilmanen1995.theorem2_prescribed_weak_blowup_noncompact_embedded_smooth_of_separation_at_infinity
+
 open Lean Elab Command
 
 run_cmd do

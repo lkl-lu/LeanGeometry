@@ -39,14 +39,12 @@ shrinker test class. Follow actual applications when deciding which lemmas to ex
   client with just that interval, `ε = 1`, open-ball endpoints and an
   infinite upper bound. Recover the old interface from the stronger one.
   Keep the scope correction in P7.1a distinct from this open proof (F1).
-- For [PR #29](https://github.com/FilSid/LeanGeometry/pull/29), recheck
-  the contribution branch, accepted content and printed text before using
-  any result. Track R63, regular fibres, Theorem 4 and restricted versions
-  of Theorems 1 and 2 separately. Follow W2 for filling punctures, uniform
-  constants, diffeomorphisms on the specified regions and initial
-  embeddedness without compactness. Keep individual graphs, separation,
-  limit extraction and singularity exclusions in the paper context.
-  Change coverage only on new evidence. The PR remains with its authors.
+- For [PR #29](https://github.com/FilSid/LeanGeometry/pull/29), active rework
+  is tracked in the [Ilmanen (1995) dynamic roadmap](../papers/Ilmanen1995/README.md#dynamic-roadmap-and-current-task)
+  on branch `ilmanen/rework-theorems-1-2-4-r63` (covering Theorems 1, 2, 3
+  including `[1, R]`, Theorem 4, and R63). Keep individual graphs,
+  separation, limit extraction and singularity exclusions in the paper context.
+  The historical PR #29 branch remains untouched.
 
 ## Three lines of work
 
