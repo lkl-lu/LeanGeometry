@@ -30,23 +30,28 @@ The [chart versions](../../LeanGeometry/Ilmanen1995/RelativeImmersedSurfaceSlice
 
 ## Dynamic roadmap and current task
 
-Branch: `ilmanen/rework-theorems-1-2-4-r63` (forked from `upstream/main` at `9e547bf3`; historical branch `origin/ilmanen/r63-unit-component-graphs` at `0ac62b1c` and upstream [PR #29](https://github.com/FilSid/LeanGeometry/pull/29) remain untouched). **Staged milestone pause in effect (2026-12-29)**: no PR opened yet; all claims remain **unfrozen** pending final independent `Model: "pro"` (`carbon-high`) source review (Steps 2–3).
+Branch: `ilmanen/rework-theorems-1-2-4-r63` (forked from `upstream/main` at `9e547bf3`; historical branch `origin/ilmanen/r63-unit-component-graphs` at `0ac62b1c` and upstream [PR #29](https://github.com/FilSid/LeanGeometry/pull/29) remain untouched). **Status: ACTIVE (resumed 2026-12-29 from `4197ab13`)** — completing Theorem 1 across parallel tracks before final `Model: "pro"` (`carbon-high`) independent source review and opening **one single PR** to `FilSid/LeanGeometry:main`. All claims remain **unfrozen** pending final independent source review and author confirmation.
 
 ### Current task and critical path
 
-- **Current task**: **PAUSED at staged milestone** after registering and verifying Theorem 1 foundation modules (`GulliverRemovablePuncture`, `HarmonicAnnularEnds` Secs 1–5b, `SmoothCircleDiskExtension`, `SmoothRiemannianDiskDouble`, `SmoothRiemannianDiskRecognition`), closing Open Question F1 (Theorem 3 on printed `[1, R]`), and completing warm tests + joint transitive axiom audit (`18,881` declarations, `11,967` private, `1,048` modules, strictly `[Quot.sound, Classical.choice, propext]`).
-- **Critical path on resumption**:
-  1. Track A: new module `ConformalAnnularEnds.lean` (Secs 5c–6 importing `HarmonicAnnularEnds`) → `ConformalPunctureFilling.lean` (using `gulliver_removable_puncture`).
-  2. Track B: apply the 4 minor 1-line fixes + `doublePlaneToE2` rename in quarantined `SmoothRiemannianDiskFlow_draft.lean` → `ExcisedSliceDiffeomorphism.lean` (instantiating `CollaredRegion M` on excised regular-ball slices).
-  3. Final Theorem 1 assembly: `Theorem1BranchedShrinker.lean` + `LeanGeometry/MeanCurvatureFlow/TangentFlow/BranchedShrinker.lean` + `test/LeanGeometryTests/IlmanenTheorem1.lean` + `IlmanenRootCompat.lean`.
-  4. **Remote CI** cold root builds (`+LeanGeometry`, `+LeanGeometryTests`, `IlmanenFlow`, `Root`, `GeometryRoot`, `IlmanenRootCompat`, `ci_project.sh .`, `LibraryAxioms.lean`, `IlmanenFlowAxioms.lean`, full `check_knowledge_map.py`) — do **not** run cold `GMT.QValued.DLS*` builds locally.
-  5. Independent `Model: "pro"` (`carbon-high`) source review Steps 2–3 against the locked Step 1 expectation, fix any findings, run `scripts/check_contribution.py --base upstream/main`, then open **one single PR** to `FilSid/LeanGeometry:main`.
-- **Active blockers (at pause)**:
-  - Track A: Sections 5c–6 (global annular conformal map `Φ = exp(-v_lim + i θ) : A(0, r₀) → 𝔻*`) and `ConformalPunctureFilling.lean` not yet started (intentionally halted per pause directive).
-  - Track B: `SmoothRiemannianDiskFlow_draft.lean` (8,432 lines, 0 `sorry`, lines 1–5074 clean) quarantined in scratch after hitting 4 minor 1-line errors; `ExcisedSliceDiffeomorphism.lean` not yet started.
-- **Next Lean propositions to verify on resumption**:
-  - `LeanGeometry.Ilmanen1995.CollaredRegion.exists_diffeomorph_ball_plane_agreeing_on_outerCollar` (Track B, after 4 fixes in `SmoothRiemannianDiskFlow_draft.lean`)
-  - `LeanGeometry.Ilmanen1995.exists_harmonic_conjugate_exp` / `exists_conformal_punctured_disc_ends` (Track A, `ConformalAnnularEnds.lean`)
+- **Current task**: Parallel execution of:
+  - **Track A** (`ebb6ea33...`): `ConformalAnnularEnds.lean` (Secs 5c–6 importing rebuilt `HarmonicAnnularEnds` with 15 `@[expose]` helpers) → `ConformalPunctureFilling.lean` (using `gulliver_removable_puncture`, global `C^∞` eq. (5) everywhere on `X`, branch-locus predicates, regular fiber count).
+  - **Track B** (`606536e4...`): fix 4 remaining 1-line errors + `doublePlaneToE2` rename in restored `SmoothRiemannianDiskFlow.lean` → `ExcisedSliceDiffeomorphism.lean` (instantiating `CollaredRegion M` on excised regular-ball slices for Theorem 1(iii)).
+  - **Coordinator**: `SecondCountableManifoldShrink.lean` verified (`13,841` jobs, 0 warnings; `402` decls clean with rebuilt `HarmonicAnnularEnds`); sequential warm `--wfail` `.olean` builds, milestone commits/pushes, and final `Theorem1BranchedShrinker.lean` assembly.
+  - **Independent Source Reviewer** (`d1df3bc0...`, `Model: "pro"` / `carbon-high`): idle until Phase 4; Step 1 expectation locked (`independent_source_expectation_pro.md`, SHA-256 `927a7e419d9bbe88b3339cac4d0906e948358b229a786d2ceae5a614d245f6c5`).
+- **Critical path**:
+  1. `SmoothRiemannianDiskFlow.lean` → `ExcisedSliceDiffeomorphism.lean` (Track B)
+  2. `ConformalAnnularEnds.lean` → `ConformalPunctureFilling.lean` (Track A)
+  3. ~~`SecondCountableManifoldShrink.lean` (Coordinator — verified & registered)~~
+  4. `Theorem1BranchedShrinker.lean` + `LeanGeometry/MeanCurvatureFlow/TangentFlow/BranchedShrinker.lean` + `test/LeanGeometryTests/IlmanenTheorem1.lean` + `IlmanenRootCompat.lean`
+  5. Warm `--wfail` checks, doc sync, joint transitive axiom audit, `Model: "pro"` source review Steps 2–3, `scripts/check_contribution.py --base upstream/main`, single PR to `FilSid/LeanGeometry:main` (cold root builds execute on upstream GitHub Actions CI).
+- **Active blockers**:
+  - Track A: `ConformalAnnularEnds.lean` (Secs 5c–6) and `ConformalPunctureFilling.lean` in progress.
+  - Track B: 4 minor 1-line fixes + `doublePlaneToE2` rename in `SmoothRiemannianDiskFlow.lean` (plus checking lines 6155–8390 downstream of the missing `ChartedSpace` instance); `ExcisedSliceDiffeomorphism.lean` pending.
+- **Next Lean propositions to verify**:
+  - `LeanGeometry.Ilmanen1995.CollaredRegion.exists_diffeomorph_ball_plane_agreeing_on_outerCollar` (Track B)
+  - `LeanGeometry.Ilmanen1995.exists_conformal_punctured_disc_ends` (Track A)
+  - `LeanGeometry.Ilmanen1995.exists_conformal_punctureFilling_branched_shrinker` (Track A)
   - `LeanGeometry.Ilmanen1995.theorem1_slicewise_proper_flow_branched_shrinker` (Milestone 4B)
 
 ### Coverage table

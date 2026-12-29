@@ -72,18 +72,18 @@ local notation "frame" => (![(1, 0), (0, 1)] : Fin 2 → Plane)
 section PullbackMetric
 
 /-- Standard linear isometry equivalence `EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ`. -/
-public noncomputable def p2ToComplex : P2 ≃ₗᵢ[ℝ] ℂ :=
+@[expose] public noncomputable def p2ToComplex : P2 ≃ₗᵢ[ℝ] ℂ :=
   LinearIsometryEquiv.symm Complex.orthonormalBasisOneI.repr
 
 /-- Standard continuous linear equivalence `EuclideanSpace ℝ (Fin 2) ≃L[ℝ] Plane`. -/
-public noncomputable def p2ToPlane : P2 ≃L[ℝ] Plane :=
+@[expose] public noncomputable def p2ToPlane : P2 ≃L[ℝ] Plane :=
   p2ToComplex.toContinuousLinearEquiv.trans complexToPlaneCLE
 
 /-- Standard basis vector `e₀ = (1, 0)` in `P2`. -/
-public noncomputable def p2E0 : P2 := EuclideanSpace.single 0 1
+@[expose] public noncomputable def p2E0 : P2 := EuclideanSpace.single 0 1
 
 /-- Standard basis vector `e₁ = (0, 1)` in `P2`. -/
-public noncomputable def p2E1 : P2 := EuclideanSpace.single 1 1
+@[expose] public noncomputable def p2E1 : P2 := EuclideanSpace.single 1 1
 
 @[simp] private lemma p2ToComplex_apply (x : P2) :
     p2ToComplex x = (x 0 : ℂ) + (x 1 : ℂ) * Complex.I := by
@@ -135,28 +135,28 @@ private lemma p2_gradient_apply_1 (ψ : P2 → ℝ) (x : P2) :
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- First pullback metric coefficient `g₁₁(x) = ‖∂₀ f(x)‖²`. -/
-public noncomputable def pbG11 (f : P2 → E) (x : P2) : ℝ :=
+@[expose] public noncomputable def pbG11 (f : P2 → E) (x : P2) : ℝ :=
   ‖fderiv ℝ f x p2E0‖ ^ 2
 
 /-- Off-diagonal pullback metric coefficient `g₁₂(x) = ⟪∂₀ f(x), ∂₁ f(x)⟫_ℝ`. -/
-public noncomputable def pbG12 (f : P2 → E) (x : P2) : ℝ :=
+@[expose] public noncomputable def pbG12 (f : P2 → E) (x : P2) : ℝ :=
   ⟪fderiv ℝ f x p2E0, fderiv ℝ f x p2E1⟫_ℝ
 
 /-- Second pullback metric coefficient `g₂₂(x) = ‖∂₁ f(x)‖²`. -/
-public noncomputable def pbG22 (f : P2 → E) (x : P2) : ℝ :=
+@[expose] public noncomputable def pbG22 (f : P2 → E) (x : P2) : ℝ :=
   ‖fderiv ℝ f x p2E1‖ ^ 2
 
 /-- Determinant of the pullback metric `g₁₁ g₂₂ - g₁₂²`. -/
-public noncomputable def pbDet (f : P2 → E) (x : P2) : ℝ :=
+@[expose] public noncomputable def pbDet (f : P2 → E) (x : P2) : ℝ :=
   pbG11 f x * pbG22 f x - pbG12 f x ^ 2
 
 /-- Area density `√(g₁₁ g₂₂ - g₁₂²)` of the pullback metric. -/
-public noncomputable def pbAreaDensity (f : P2 → E) (x : P2) : ℝ :=
+@[expose] public noncomputable def pbAreaDensity (f : P2 → E) (x : P2) : ℝ :=
   Real.sqrt (pbDet f x)
 
 /-- Hodge star / Laplace–Beltrami coefficient matrix
 `a = (√det g)⁻¹ [[g₂₂, -g₁₂], [-g₁₂, g₁₁]]`. -/
-public noncomputable def hodgeMatrix (f : P2 → E) (x : P2) : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] public noncomputable def hodgeMatrix (f : P2 → E) (x : P2) : Matrix (Fin 2) (Fin 2) ℝ :=
   let s := pbAreaDensity f x
   ![![pbG22 f x / s, -pbG12 f x / s], ![-pbG12 f x / s, pbG11 f x / s]]
 
@@ -508,7 +508,7 @@ private lemma hodgeMatrix_quad_radial_le {f : P2 → E} {c : E} {h : ℝ → ℝ
 /-- The 90° positive rotation `J_g : ℂ →L[ℝ] ℂ` for the pullback metric `g = f* g_E`,
 transported through `p2ToComplex`. In the standard basis `(1, I)`, its matrix is
 `(√det g)⁻¹ [[-g₁₂, -g₂₂], [g₁₁, g₁₂]]`. -/
-public noncomputable def hodgeACS (f : P2 → E) (x : P2) : ℂ →L[ℝ] ℂ :=
+@[expose] public noncomputable def hodgeACS (f : P2 → E) (x : P2) : ℂ →L[ℝ] ℂ :=
   let s := pbAreaDensity f x
   let a11 := pbG22 f x / s
   let a12 := -pbG12 f x / s
@@ -1335,7 +1335,7 @@ end AreaAndCapacity
 section DirichletPotential
 
 /-- Open annulus `{x ∈ P2 | r₁ < ‖x‖ < r₂}` as a `TopologicalSpace.Opens P2`. -/
-public noncomputable def annulusOpen (r₁ r₂ : ℝ) : TopologicalSpace.Opens P2 :=
+@[expose] public noncomputable def annulusOpen (r₁ r₂ : ℝ) : TopologicalSpace.Opens P2 :=
   ⟨ball (0 : P2) r₂ \ closedBall (0 : P2) r₁, isOpen_ball.sdiff isClosed_closedBall⟩
 
 private lemma mem_annulusOpen {r₁ r₂ : ℝ} {x : P2} :
@@ -1532,11 +1532,11 @@ private lemma value_le_of_energyFormH1_le_local {Ω : TopologicalSpace.Opens P2}
   rw [hsub, Pi.sub_apply] at hx; linarith
 
 /-- Polar unit radial vector `e_r(θ) = (cos θ, sin θ)`. -/
-public noncomputable def polarDir (θ : ℝ) : P2 :=
+@[expose] public noncomputable def polarDir (θ : ℝ) : P2 :=
   Real.cos θ • p2E0 + Real.sin θ • p2E1
 
 /-- Outward radial flux `-∫₀^{2π} ρ ⟨e_r(θ), a(ρ e_r(θ)) ∇u(ρ e_r(θ))⟩ dθ`. -/
-public noncomputable def fluxAt (a : P2 → Matrix (Fin 2) (Fin 2) ℝ) (u : P2 → ℝ) (ρ : ℝ) : ℝ :=
+@[expose] public noncomputable def fluxAt (a : P2 → Matrix (Fin 2) (Fin 2) ℝ) (u : P2 → ℝ) (ρ : ℝ) : ℝ :=
   -∫ θ in (0 : ℝ)..(2 * Real.pi),
     ρ * dotProduct (polarDir θ).ofLp (a (ρ • polarDir θ) *ᵥ (∇ u (ρ • polarDir θ)).ofLp)
 
@@ -1748,7 +1748,7 @@ private lemma fluxAt_eq_of_div_eq_zero {r₁ r₂ : ℝ} (hr₁ : 0 ≤ r₁)
 /-! ### Variable-coefficient Green's identity, radial barriers, and Dirichlet potentials -/
 
 /-- Variable-coefficient divergence-form operator `div(a ∇g) = ∂₀(a ∇g)₀ + ∂₁(a ∇g)₁`. -/
-public noncomputable def varDivGrad (a : P2 → Matrix (Fin 2) (Fin 2) ℝ) (g : P2 → ℝ) (x : P2) : ℝ :=
+@[expose] public noncomputable def varDivGrad (a : P2 → Matrix (Fin 2) (Fin 2) ℝ) (g : P2 → ℝ) (x : P2) : ℝ :=
   fderiv ℝ (fun y ↦ (a y *ᵥ (∇ g y).ofLp) 0) x p2E0 +
     fderiv ℝ (fun y ↦ (a y *ᵥ (∇ g y).ofLp) 1) x p2E1
 
