@@ -30,33 +30,34 @@ The [chart versions](../../LeanGeometry/Ilmanen1995/RelativeImmersedSurfaceSlice
 
 ## Dynamic roadmap and current task
 
-Branch: `ilmanen/rework-theorems-1-2-4-r63` (forked from `upstream/main` at `9e547bf3`). Single upstream PR will be opened only after all four main theorems and R63 pass strict builds, independent client tests, root compatibility, transitive axiom audits, independent `pro` (`carbon-high`) source review, and `scripts/check_contribution.py --base upstream/main`.
+Branch: `ilmanen/rework-theorems-1-2-4-r63` (forked from `upstream/main` at `9e547bf3`; historical branch `origin/ilmanen/r63-unit-component-graphs` at `0ac62b1c` and upstream [PR #29](https://github.com/FilSid/LeanGeometry/pull/29) remain untouched). **Staged milestone pause in effect (2026-12-29)**: no PR opened yet; all claims remain **unfrozen** pending final independent `Model: "pro"` (`carbon-high`) source review (Steps 2–3).
 
 ### Current task and critical path
 
-- **Current task**: Coordinate Track A (conformal puncture filling via Gulliver [G2]) and Track B (disk recognition and Theorem 1(iii) excised slice diffeomorphism) through completion while the fresh `pro` (`carbon-high`) independent source reviewer records its pre-exposure expectation from the PDF.
-- **Critical path**:
-  1. `GulliverRemovablePuncture.lean` → `HarmonicAnnularEnds.lean` → `ConformalPunctureFilling.lean` (Track A)
-  2. `SmoothCircleDiskExtension.lean` (built) → `SmoothRiemannianDiskRecognition.lean` → `ExcisedSliceDiffeomorphism.lean` (Track B)
-  3. `Theorem1BranchedShrinker.lean` + `MeanCurvatureFlow/TangentFlow/BranchedShrinker.lean` + `test/LeanGeometryTests/IlmanenTheorem1.lean` + `IlmanenRootCompat.lean`
-  4. Full CI, transitive axiom audits, `pro` (`carbon-high`) source review Steps 2–3, final `check_contribution.py --base upstream/main`, single PR.
-- **Active blockers**:
-  - Track A: remaining local tactic/typeclass errors in `GulliverRemovablePuncture.lean` (starting line 2204); `HarmonicAnnularEnds.lean` and `ConformalPunctureFilling.lean` pending.
-  - Track B: 5 local tactic/typeclass errors in `SmoothRiemannianDiskRecognition.lean` (lines 1599–2034) plus Poisson/Morse/gradient-flow completion; `ExcisedSliceDiffeomorphism.lean` pending.
-- **Next Lean propositions to verify**:
-  - `LeanGeometry.Ilmanen1995.gulliver_removable_puncture` (Track A)
-  - `LeanGeometry.Ilmanen1995.exists_smooth_collared_disk_diffeomorph` (Track B)
+- **Current task**: **PAUSED at staged milestone** after registering and verifying Theorem 1 foundation modules (`GulliverRemovablePuncture`, `HarmonicAnnularEnds` Secs 1–5b, `SmoothCircleDiskExtension`, `SmoothRiemannianDiskDouble`, `SmoothRiemannianDiskRecognition`), closing Open Question F1 (Theorem 3 on printed `[1, R]`), and completing warm tests + joint transitive axiom audit (`18,881` declarations, `11,967` private, `1,048` modules, strictly `[Quot.sound, Classical.choice, propext]`).
+- **Critical path on resumption**:
+  1. Track A: new module `ConformalAnnularEnds.lean` (Secs 5c–6 importing `HarmonicAnnularEnds`) → `ConformalPunctureFilling.lean` (using `gulliver_removable_puncture`).
+  2. Track B: apply the 4 minor 1-line fixes + `doublePlaneToE2` rename in quarantined `SmoothRiemannianDiskFlow_draft.lean` → `ExcisedSliceDiffeomorphism.lean` (instantiating `CollaredRegion M` on excised regular-ball slices).
+  3. Final Theorem 1 assembly: `Theorem1BranchedShrinker.lean` + `LeanGeometry/MeanCurvatureFlow/TangentFlow/BranchedShrinker.lean` + `test/LeanGeometryTests/IlmanenTheorem1.lean` + `IlmanenRootCompat.lean`.
+  4. **Remote CI** cold root builds (`+LeanGeometry`, `+LeanGeometryTests`, `IlmanenFlow`, `Root`, `GeometryRoot`, `IlmanenRootCompat`, `ci_project.sh .`, `LibraryAxioms.lean`, `IlmanenFlowAxioms.lean`, full `check_knowledge_map.py`) — do **not** run cold `GMT.QValued.DLS*` builds locally.
+  5. Independent `Model: "pro"` (`carbon-high`) source review Steps 2–3 against the locked Step 1 expectation, fix any findings, run `scripts/check_contribution.py --base upstream/main`, then open **one single PR** to `FilSid/LeanGeometry:main`.
+- **Active blockers (at pause)**:
+  - Track A: Sections 5c–6 (global annular conformal map `Φ = exp(-v_lim + i θ) : A(0, r₀) → 𝔻*`) and `ConformalPunctureFilling.lean` not yet started (intentionally halted per pause directive).
+  - Track B: `SmoothRiemannianDiskFlow_draft.lean` (8,432 lines, 0 `sorry`, lines 1–5074 clean) quarantined in scratch after hitting 4 minor 1-line errors; `ExcisedSliceDiffeomorphism.lean` not yet started.
+- **Next Lean propositions to verify on resumption**:
+  - `LeanGeometry.Ilmanen1995.CollaredRegion.exists_diffeomorph_ball_plane_agreeing_on_outerCollar` (Track B, after 4 fixes in `SmoothRiemannianDiskFlow_draft.lean`)
+  - `LeanGeometry.Ilmanen1995.exists_harmonic_conjugate_exp` / `exists_conformal_punctured_disc_ends` (Track A, `ConformalAnnularEnds.lean`)
   - `LeanGeometry.Ilmanen1995.theorem1_slicewise_proper_flow_branched_shrinker` (Milestone 4B)
 
 ### Coverage table
 
 | Result | Source passage | Public import | Key declaration(s) | Status | Reviewer | Remaining gap |
 | --- | --- | --- | --- | --- | --- | --- |
-| Theorem 3 (eq. (10)) | pp. 6, 8–11 (`0 < ε ≤ 1`, printed `D'` on `[1, R]`) | `Geometry.Submanifold.CurvatureEstimate` | `correctedLocalCurvatureEstimate_of_smoothImmersion_Icc`, `correctedLocalCurvatureEstimate_of_smoothImmersion` | Done (Milestone 5B: printed `[1, R]` area ratio, F1 closed!) | Pending Step 2–3 (`pro`) | Final root-compat & doc sync (`ε > 1` fails on flat open disk at `R = 2, ε = 13`) |
-| Theorem 4 (eq. (11)) | pp. 6, 11 | `MeanCurvatureFlow.IntegralCurvature` | `unrestricted_integral_curvature_of_slicewise_proper_flow`, `local_integral_curvature_of_slicewise_proper_flow` | Done (`3595ed3e`) | Pending Step 2–3 (`pro`) | Final root-compat & doc sync |
-| R63 local smooth unit-component graphs | pp. 22–23 | `MeanCurvatureFlow.TangentFlow.UnitComponents` | `HasIntegralGaussianBlowup.unit_component_smooth_graphs`, `quantitativeGraph_of_unitSmoothShrinkerGraphAt` | Done (`e1adf84b`; sharp local 3D `C_hess / (2 * r₀)` estimate) | Pending Step 2–3 (`pro`) | Uniform-scale eq. (23) not claimed |
-| Theorem 2 (3D embedded smoothness) | pp. 4, 27–28 | `MeanCurvatureFlow.TangentFlow.EmbeddedSmoothness` | `theorem2_compact_embedded_tangent_flow_smooth`, `theorem2_noncompact_embedded_tangent_flow_smooth`, `theorem2_slicewise_proper_embedded_tangent_flow_smooth` (+ prescribed weak-limit companions) | Done (`9b72b99a`) | Pending Step 2–3 (`pro`) | Noncompact uses explicit pre-singular control (`hData` or `hSep`); final root-compat & doc sync |
-| Theorem 1 (eq. (5), (i)–(iii)) | pp. 3–4, 20–27, Lemma 12 & [G2] | `MeanCurvatureFlow.TangentFlow.BranchedShrinker` (planned) | `branchedConcentrationThreshold`, `unconditional_theorem1_punctureFilling`, `unconditional_materialTwiceCappedGenus_punctureFilling_le` | Partial (`d9384718`, `985f7bd1`); Track A & B in progress | Pending Step 2–3 (`pro`) | Conformal filling across punctures, eq. (5) everywhere on `X`, branch-locus predicates, Theorem 1(iii) `Y_k` diffeomorphisms, final assembly & tests |
+| Theorem 3 (eq. (10)) | pp. 6, 8–11 (`0 < ε ≤ 1`, printed `D'` on `[1, R]`) | `Geometry.Submanifold.CurvatureEstimate` | `correctedLocalCurvatureEstimate_of_smoothImmersion_Icc`, `correctedLocalCurvatureEstimate_of_smoothImmersion` | Verified (`0ac4f51c`; F1 closed on `[1, R]`; warm tests & joint axioms green) | Step 1 locked; Steps 2–3 pending (`pro`) | Remote root CI + doc/errata review (`ε > 1` fails at `R = 2, ε = 13`) |
+| Theorem 4 (eq. (11)) | pp. 6, 11 | `MeanCurvatureFlow.IntegralCurvature` | `unrestricted_integral_curvature_of_slicewise_proper_flow`, `local_integral_curvature_of_slicewise_proper_flow` | Verified (`3595ed3e`; warm tests & joint axioms green) | Step 1 locked; Steps 2–3 pending (`pro`) | Remote root CI (`ε = 0` strong form + doubled-ball finite-genus real Bochner form) |
+| R63 local smooth unit-component graphs | pp. 22–23 | `MeanCurvatureFlow.TangentFlow.UnitComponents` | `HasIntegralGaussianBlowup.unit_component_smooth_graphs`, `quantitativeGraph_of_unitSmoothShrinkerGraphAt` | Verified (`e1adf84b`; sharp local 3D `C_hess / (2 * r₀)`; warm tests & joint axioms green) | Step 1 locked; Steps 2–3 pending (`pro`) | Uniform-scale eq. (23) not claimed; remote root CI |
+| Theorem 2 (3D embedded smoothness) | pp. 4, 27–28 | `MeanCurvatureFlow.TangentFlow.EmbeddedSmoothness` | `theorem2_compact_embedded_tangent_flow_smooth`, `theorem2_noncompact_embedded_tangent_flow_smooth`, `theorem2_slicewise_proper_embedded_tangent_flow_smooth` (+ prescribed weak-limit companions) | Verified (`9b72b99a`; warm tests & joint axioms green) | Step 1 locked; Steps 2–3 pending (`pro`) | Noncompact uses explicit pre-singular control (`hData` or `hSep`); remote root CI |
+| Theorem 1 (eq. (5), (i)–(iii)) | pp. 3–4, 20–27, Lemma 12 & [G2] | `MeanCurvatureFlow.TangentFlow.BranchedShrinker` (planned) | `branchedConcentrationThreshold`, `gulliver_removable_puncture`, `exists_harmonic_potential_on_punctured_disc`, `exists_smooth_conformal_chart_at`, `DoubleE2.eulerChar_eq`, `greenFn`, `exists_smooth_circle_lift_diffeomorph_complex`, `unconditional_materialTwiceCappedGenus_punctureFilling_le` | Foundations verified (`d9384718`, `985f7bd1`, `2173b63d`, `b9186f23`, `bb3ef1e1`, `IlmanenTheorem1Foundations`) | Step 1 locked; Steps 2–3 pending (`pro`) | `ConformalAnnularEnds` (Secs 5c–6), `ConformalPunctureFilling`, `SmoothRiemannianDiskFlow` (4 fixes in scratch), `ExcisedSliceDiffeomorphism`, final assembly & `IlmanenTheorem1` test |
 
 ### Completed milestone commits
 
@@ -64,8 +65,60 @@ Branch: `ilmanen/rework-theorems-1-2-4-r63` (forked from `upstream/main` at `9e5
 - `e1adf84b`: R63 unit-component smooth shrinker graphs, sharp local 3D graph bounds, and coincident tangent-plane test.
 - `d9384718`: Uniform `ε(D)` concentration threshold, regular shrinker atlas, Lemma 12 PDE bridge, and 3D embedded regular locus.
 - `985f7bd1`: All 51 descriptive-named end-regularity and genus-transfer modules (`14,065` jobs, 0 warnings, standard axioms only).
-- `9b72b99a`: Theorem 2 (`NoncompactEmbeddedPreservation`, `Theorem2EmbeddedSmoothness`, `EmbeddedSmoothness`) and independent tests (`IlmanenTheorem2`, `17,647` decls clean).
-- Milestone 5B (this commit): Theorem 3 on the printed `[1, R]` area-ratio interval (`AnnularLocalCurvatureEstimate`, `IlmanenAnnularCurvatureEstimate`), closing Open Question F1.
+- `9b72b99a`: Theorem 2 (`NoncompactEmbeddedPreservation`, `Theorem2EmbeddedSmoothness`, `EmbeddedSmoothness`) and independent tests (`IlmanenTheorem2`).
+- `0ac4f51c`: Theorem 3 on the printed `[1, R]` area-ratio interval (`AnnularLocalCurvatureEstimate`, `IlmanenAnnularCurvatureEstimate`), closing Open Question F1 (54 declarations clean).
+- `2173b63d`: Verified Theorem 1 prerequisites: `GulliverRemovablePuncture` (292 decls), `SmoothCircleDiskExtension` (49 decls), `SmoothRiemannianDiskDouble` (296 decls).
+- `b9186f23`: Verified `SmoothRiemannianDiskRecognition` (Steps A–C2, 214 decls).
+- `bb3ef1e1`: Registered all 5 Theorem 1 foundation modules in `LeanGeometry/Ilmanen1995.lean`, added `HarmonicAnnularEnds` (Secs 1–5b, 329 decls, 32 `public` declarations), renamed `planeToE2` → `doublePlaneToE2` in `SmoothRiemannianDiskDouble` to resolve the single collision with `PunctureRemovalSubsurfaceHomology.planeToE2`, and added `#print axioms` entries in `test/independent/IlmanenFlowAxioms.lean`.
+- Final pause commit (tests & docs): `IlmanenTheorem1Foundations`, `test/LeanGeometryTests.lean`, `docs/knowledge-map.md`, `papers/Ilmanen1995/README.md`, `roadmap/gmt-and-mcf.md`, `docs/research-progress.md`.
+
+### Staged milestone handoff (2026-12-29)
+
+1. **Verified at pause (warm incremental, zero local cold builds)**:
+   - 37 warm targets passed `lake build --wfail` (0 warnings, 0 errors): `LeanGeometry.Ilmanen1995`, all 4 public topic wrappers (`CurvatureEstimate`, `IntegralCurvature`, `UnitComponents`, `EmbeddedSmoothness`), all 21 non-root `Ilmanen*` tests (including new `IlmanenTheorem1Foundations`), and all 11 non-root affected topic callers (`MCFBasicOnly`, `SurfaceFoundations`, `VarifoldTopicOnly`, `SurfaceProjection`, `BrakkeShrinker`, `RectifiableCompat`, `VarifoldSurface`, `GrassmannianCompat`, `SubmanifoldVariation`, `ToolchainMigration`, `ChartFoundations`).
+   - `python3 scripts/check_imports.py`: `1906` library modules and `357` test modules clean.
+   - `python3 scripts/check_dependency_lock.py`: `leanprover/lean4:v4.36.0` with 15 locked Lake packages; no pinned files modified.
+   - Isolated `lake env python3 scripts/check_knowledge_map.py` on the 4 built public topic wrappers: `6` topic entries through `4` built imports clean.
+   - Joint transitive axiom audit (`LeanGeometry.Ilmanen1995` + all 4 public topic wrappers): **`18,881` declarations (`11,967` private) in `1,048` modules**, strictly `[Quot.sound, Classical.choice, propext]`, `Bad: #[]`.
+2. **Unresolved mathematical problems & remaining bridges**:
+   - **Track A (`ConformalAnnularEnds.lean` + `ConformalPunctureFilling.lean`)**:
+     - Global annular conformal diffeomorphism `Φ = exp(-v_lim + i θ_polar) : A(0, r₀) → 𝔻*` via Hurwitz/Rouché/capacity arguments (blueprint in `track_a_handoff_notes.md`, reusing prebuilt `TauCeti.Analysis.Complex.Conformal.{ArgumentPrinciple,Rouche,Hurwitz}`). Note: mark `annulus_outer_le`, `annulus_sphere_lb`, `annulus_sphere_ub`, `setIntegral_radial_mul_fluxAt`, `energyFormH1_trunc_eq_fluxAt`, `w1pOfContDiffOn`, `fluxAt_eq_of_div_eq_zero`, and `hodgeAlmostComplex_tames` `public` in `HarmonicAnnularEnds.lean` if consumed from a separate file.
+     - `ConformalPunctureFilling.lean`: apply `unconditional_theorem1_punctureFilling` + conformal uniformization per end + `gulliver_removable_puncture` at punctures to prove `ContMDiff IC/IP 𝓘(ℝ, E) ∞ θ_map` and denominator-free eq. (5) everywhere on `X := PunctureFilling φ_conf`, smooth immersion on `X \ θ_map ⁻¹' Q`, branch-locus predicates (`IsBranchPoint`, `branchLocus`, `IsFalseBranchPoint`, `IsTrueBranchPoint`, `branchLocus θ_map ⊆ θ_map ⁻¹' Q`, `θ_map '' branchLocus θ_map ⊆ Q` — never `= Q`), and exact fiber count `#(θ_map ⁻¹' {z}) = θ z` on `(ν (-1)).support \ Q`.
+   - **Track B (`SmoothRiemannianDiskFlow.lean` + `ExcisedSliceDiffeomorphism.lean`)**:
+     - Fix the 4 remaining 1-line issues + `planeToE2` → `doublePlaneToE2` rename in quarantined `SmoothRiemannianDiskFlow_draft.lean` (lines 1–5074 already clean with 0 `sorry`; lines 6155–8390 will be checked once the missing `ChartedSpace ℂ ↥(ball 0 (1 + ε₁))` instance at line 6154 is added).
+     - `ExcisedSliceDiffeomorphism.lean`: instantiate `CollaredRegion M` on interior bad seam pockets of excised regular-ball slices `Ȳ_k` (`CompactSmoothSubsurface M ∞`), glue `CollaredRegion.exists_diffeomorph_ball_plane_agreeing_on_outerCollar` with `Φ_k⁻¹`, radially stretch punctured ends, and prove `Y_k ≃ₘ θ_map ⁻¹' (ball 0 (R_seq k) \ Q)`.
+   - **Theorem 1 final assembly**: `Theorem1BranchedShrinker.lean` + `LeanGeometry/MeanCurvatureFlow/TangentFlow/BranchedShrinker.lean` + `test/LeanGeometryTests/IlmanenTheorem1.lean` binding `D`-only `branchedConcentrationThreshold D` and `branchedConcentrationCountConstant D`, preserving caller's `ν` with a strictly monotone subsequence `j_k` of the supplied zoom sequence `k` in `theorem1_prescribed_weak_blowup_branched_shrinker`, and linking `unconditional_materialTwiceCappedGenus_punctureFilling_le` for the **same** `(Q, X, cX, pX, θ_map)`.
+   - **Documented source errata & scope notes (for final `pro` review)**:
+     - Theorem 3 eq. (10): `0 < ε ≤ 1` (fails on flat open disk at `R = 2, ε = 13`); printed `[1, R]` area-ratio interval now proved (`0ac4f51c`).
+     - Theorem 1(ii) p. 21: printed `θ²(ν, x) = lim_{r→0} ν(B_r(x))` omits `1/(π r²)`.
+     - Theorem 1(iii) p. 21: printed `t_k → 1` is a typo for `t_k → -1`.
+     - §4 Step 2 pp. 22–23: printed `Q = {σ(p) ≥ ε_3}` should use `ε_3²`; missing `π` in density bounds; `C(n,k)` typo for `C(n,D)`; eq. (23) typo `r sup |Du|²` for `r sup |D²u|` and `γ_1 = 1/(8n(n-3))` for `1/(8n(2n-3))`.
+     - Theorem 4 eq. (11): `ε = 0` strong `ℝ≥0∞` form is strictly stronger than printed eq. (11); local doubled-ball finite-genus real Bochner form handles infinite global genus.
+     - R63 `QuantitativeComponentGraphs`: local classical 3D graph estimate with sharp `C_hess / (2 * r₀)`; does not claim uniform-scale eq. (23).
+     - Theorem 2 noncompact regime: requires explicit pre-singular control (`hData` or `hSep`).
+3. **Attempted routes & technical lessons**:
+   - **Modular splits**: Splitting `SmoothRiemannianDiskDouble` (2,092 lines) → `SmoothRiemannianDiskRecognition` (4,695 lines) → `SmoothRiemannianDiskFlow_draft` (8,432 lines) and keeping `HarmonicAnnularEnds` (7,183 lines) separate from future `ConformalAnnularEnds` prevented 300s single-file timeouts and kept warm `.olean` iterations fast.
+   - **`-DautoImplicit=false` parity**: `lakefile.toml` sets `autoImplicit = false`, whereas bare `lake env lean` defaults to `true`; always pass `-DautoImplicit=false -DwarningAsError=true` to single-file checks.
+   - **Import-boundary rule**: `scripts/check_imports.py` forbids `LeanGeometry/MeanCurvatureFlow.lean` from importing `LeanGeometry.Ilmanen1995.*`; register `BranchedShrinker` and `EmbeddedSmoothness` only in `LeanGeometry.lean`.
+   - **Name collision check**: Renaming `planeToE2` → `doublePlaneToE2` in `SmoothRiemannianDiskDouble.lean` resolved the only collision across all 5 new modules.
+   - **Avoid local cold builds**: Root `LeanGeometry` pulls in `GMT.QValued.DLS*`; offload cold root builds to remote GitHub Actions CI rather than building locally.
+4. **Quarantined draft & review artifact locations** (outside the repository under `<conversation-artifacts>/scratch/`, i.e. `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/09db1a8b-3593-4610-9a5b-f21907d813c9/scratch/`):
+   - `SmoothRiemannianDiskFlow_draft.lean` (8,432 lines, 0 `sorry`, verbatim copy removed from `LeanGeometry/Ilmanen1995/` per `AGENTS.md`).
+   - `track_a_handoff_notes.md` (verified API of `HarmonicAnnularEnds` + detailed Secs 5c–6 and `ConformalPunctureFilling` blueprint).
+   - `track_b_handoff_notes.md` (exact 4 remaining fixes for `SmoothRiemannianDiskFlow_draft.lean`, `doublePlaneToE2` note, and `ExcisedSliceDiffeomorphism` blueprint).
+   - `independent_source_expectation_pro.md` (locked `Model: "pro"` Step 1 pre-exposure expectation from PDF, SHA-256 `927a7e419d9bbe88b3339cac4d0906e948358b229a786d2ceae5a614d245f6c5`; idle reviewer subagent `d1df3bc0d622556a4003da2d1748d5af`).
+5. **Pending verifications (deferred to remote CI / final milestone)**:
+   - Cold root builds: `+LeanGeometry`, `+LeanGeometryTests`, and the 10 root-importing test files (`IlmanenFlow`, `Root`, `GeometryRoot`, `PaperLibSmoke`, `PaperLibEndpoints`, `PaperLibOptIn`, `OpenGAOptIn`, `QValued`, `QValuedIntegration`, `QValuedInterval`), plus future `IlmanenRootCompat.lean` and `IlmanenTheorem1.lean`.
+   - Note on `.github/workflows/lean.yml`: CI triggers on `pull_request` and `push` to `main` (not feature-branch pushes). When ready for remote cold builds, either trigger via a draft/fork PR on `lkl-lu/LeanGeometry` or run on the final PR to `FilSid/LeanGeometry:main`.
+   - Full root scripts: `PAPER_RETIREMENT=false bash scripts/ci_project.sh .`, `lake env lean -DwarningAsError=true --run test/independent/LibraryAxioms.lean`, `lake env lean -DwarningAsError=true test/independent/IlmanenFlowAxioms.lean`, full unfiltered `lake env python3 scripts/check_knowledge_map.py`.
+   - Independent `Model: "pro"` (`carbon-high`) source review Steps 2–3 (verify `independent_source_expectation_pro.md` SHA-256 before exposing candidate `HEAD` hash).
+   - `python3 scripts/check_contribution.py --base upstream/main` (required before opening the single upstream PR).
+6. **Concrete resumption entry point**:
+   1. Read root `AGENTS.md`, this `#dynamic-roadmap-and-current-task` section, `scratch/track_a_handoff_notes.md`, and `scratch/track_b_handoff_notes.md`.
+   2. Copy `scratch/SmoothRiemannianDiskFlow_draft.lean` back to `LeanGeometry/Ilmanen1995/SmoothRiemannianDiskFlow.lean`, apply the 4 documented 1-line fixes + `planeToE2` → `doublePlaneToE2` rename (lines 103–110, 4328–4342), check with `lake env lean -DwarningAsError=true -DautoImplicit=false`, build `--wfail`, then write `ExcisedSliceDiffeomorphism.lean`.
+   3. Create `LeanGeometry/Ilmanen1995/ConformalAnnularEnds.lean` importing `HarmonicAnnularEnds` (expose the listed private helpers if needed) → `ConformalPunctureFilling.lean` importing `GulliverRemovablePuncture`.
+   4. Assemble `Theorem1BranchedShrinker.lean`, `MeanCurvatureFlow/TangentFlow/BranchedShrinker.lean` (register in `LeanGeometry.lean`, **not** `MeanCurvatureFlow.lean`), `IlmanenTheorem1.lean`, and `IlmanenRootCompat.lean`.
+   5. Sync `roadmap/README.md` (preserving Theorem 3 errata), run remote CI cold builds/audits, verify SHA-256 & run `pro` review Steps 2–3, run `check_contribution.py --base upstream/main`, and open the single upstream PR.
 
 ## Partial results toward Theorem 1 and completed Theorems 2 and 4
 

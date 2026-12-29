@@ -1055,6 +1055,29 @@ The local lock and project skills passed verification. The strict build complete
 
 **Remaining work.** The next step is to localize R57–58's graph construction and interior regularity to each Vⱼ. We still need closed-disk diffeomorphisms, the estimate (23) at the prescribed scale, a common subsequence across balls and compatibility in (24), construction of a global surface from labels, conformal extension across punctures, a proper surjective branched immersion, global fiber counts in (ii), and punctured exhaustion and transfer of genus in (iii). Theorems 1, 2 and 4 remain incompletely formalized. Theorem 3 was unchanged.
 
+### 2026-12-29 · Staged milestone pause on `ilmanen/rework-theorems-1-2-4-r63` (Theorems 2, 3 `[1, R]`, 4, R63, Theorem 1 foundations)
+
+All rework on `ilmanen/rework-theorems-1-2-4-r63` (forked from `upstream/main` at `9e547bf3`) is paused cleanly before opening a PR. All claims remain **unfrozen** pending independent `Model: "pro"` (`carbon-high`) source review Steps 2–3 against the locked Step 1 expectation. See the full checklist, unresolved mathematical bridges, quarantined drafts, pending remote CI cold root builds, and resumption entry point in [`papers/Ilmanen1995/README.md#staged-milestone-handoff-2026-12-29`](../papers/Ilmanen1995/README.md#staged-milestone-handoff-2026-12-29).
+
+- **Completed milestone commits**:
+  - `3595ed3e`: Theorem 4 (`MeanCurvatureFlow.IntegralCurvature`, unrestricted `ℝ≥0∞` `ε = 0` and `EReal` `∀ ε > 0` plus local doubled-ball finite-genus real Bochner form).
+  - `e1adf84b`: R63 (`MeanCurvatureFlow.TangentFlow.UnitComponents`, local `C^∞` shrinker graphs and sharp local 3D `C_hess / (2 * r₀)` estimate; uniform-scale eq. (23) not claimed).
+  - `d9384718` & `985f7bd1`: uniform `D`-only threshold `branchedConcentrationThreshold` / `branchedConcentrationCountConstant`, Lemma 12 PDE bridge, 3D embedded regular locus, and 51 descriptive-named end-regularity and genus-transfer modules.
+  - `9b72b99a`: Theorem 2 (`MeanCurvatureFlow.TangentFlow.EmbeddedSmoothness`, slicewise-proper, compact, and pre-singular controlled noncompact regimes plus prescribed weak-limit companions).
+  - `0ac4f51c`: Theorem 3 eq. (10) on the exact printed `[1, R]` area-ratio interval (`correctedLocalCurvatureEstimate_of_smoothImmersion_Icc`, closing Open Question F1; `0 < ε ≤ 1` range correction preserved; 54 declarations clean).
+  - `2173b63d`, `b9186f23`, `bb3ef1e1`: Theorem 1 foundation modules registered in `LeanGeometry/Ilmanen1995.lean` (`GulliverRemovablePuncture`, `HarmonicAnnularEnds` Secs 1–5b with 32 `public` declarations, `SmoothCircleDiskExtension`, `SmoothRiemannianDiskDouble` with `planeToE2` renamed to `doublePlaneToE2`, `SmoothRiemannianDiskRecognition` Secs A–C2).
+- **Warm verification at pause (no local cold root builds)**:
+  - All 37 warm targets built with `lake build --wfail` (0 warnings, 0 errors): `LeanGeometry.Ilmanen1995`, the 4 public topic wrappers, all 21 non-root `Ilmanen*` tests (including `IlmanenTheorem1Foundations`), and all 11 non-root affected topic callers.
+  - `python3 scripts/check_imports.py`: `1,906` library modules and `357` test modules clean.
+  - `python3 scripts/check_dependency_lock.py`: `leanprover/lean4:v4.36.0` with 15 locked Lake packages; no pinned files touched.
+  - Isolated `check_knowledge_map.py` on the 4 public topic wrappers: `6` topic entries through `4` built imports clean.
+  - Joint transitive axiom audit (`LeanGeometry.Ilmanen1995` + the 4 public topic wrappers): **`18,881` declarations (`11,967` private) in `1,048` modules**, strictly `[Quot.sound, Classical.choice, propext]`, `Bad: #[]`.
+- **Remaining work (deferred at pause)**:
+  - Track A: `ConformalAnnularEnds.lean` (Secs 5c–6 global annular `𝔻*` conformal uniformization) → `ConformalPunctureFilling.lean` (global `C^∞` conformal branched immersion across punctures via `gulliver_removable_puncture`, branch-locus predicates, regular fiber count).
+  - Track B: apply the 4 documented 1-line fixes + `doublePlaneToE2` rename in quarantined `SmoothRiemannianDiskFlow_draft.lean` (8,432 lines, 0 `sorry`, lines 1–5074 clean) → `ExcisedSliceDiffeomorphism.lean`.
+  - Milestone 4B: `Theorem1BranchedShrinker.lean`, `MeanCurvatureFlow/TangentFlow/BranchedShrinker.lean`, `IlmanenTheorem1.lean`, `IlmanenRootCompat.lean`.
+  - Remote CI: cold root builds (`+LeanGeometry`, `+LeanGeometryTests`, 10 root-importing tests including `IlmanenFlow`), `ci_project.sh .`, `LibraryAxioms.lean`, `IlmanenFlowAxioms.lean`, full `check_knowledge_map.py`, independent `pro` source review Steps 2–3, and `check_contribution.py --base upstream/main`.
+
 ## Tosatti's KAWA lectures
 
 The [Tosatti index](../papers/Tosatti-KAWA/) tracks the mathematics. Use the [subject imports](kawa-imports.md) from the [root library](../lean-toolchain) for the lectures, negative first Chern class supplement and elliptic equations. The `KAWA` namespace is preserved.

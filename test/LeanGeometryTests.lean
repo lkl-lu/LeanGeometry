@@ -49,6 +49,7 @@ import LeanGeometryTests.IlmanenTheorem4
 import LeanGeometryTests.IlmanenUnitComponentGraphs
 import LeanGeometryTests.IlmanenTheorem2
 import LeanGeometryTests.IlmanenAnnularCurvatureEstimate
+import LeanGeometryTests.IlmanenTheorem1Foundations
 import LeanGeometryTests.QValued
 import LeanGeometryTests.ToolchainMigration
 import LeanGeometryTests.QValuedTrace

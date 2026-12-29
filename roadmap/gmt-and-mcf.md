@@ -39,11 +39,17 @@ shrinker test class. Follow actual applications when deciding which lemmas to ex
   earlier `(0, R]` interface via `correctedLocalCurvatureEstimate_of_smoothImmersion_via_Icc`.
   The `0 < ε ≤ 1` range correction remains required.
 - For [PR #29](https://github.com/FilSid/LeanGeometry/pull/29), active rework
-  is tracked in the [Ilmanen (1995) dynamic roadmap](../papers/Ilmanen1995/README.md#dynamic-roadmap-and-current-task)
-  on branch `ilmanen/rework-theorems-1-2-4-r63` (covering Theorems 1, 2, 3
-  including `[1, R]`, Theorem 4, and R63). Keep individual graphs,
-  separation, limit extraction and singularity exclusions in the paper context.
-  The historical PR #29 branch remains untouched.
+  is **paused at a staged milestone (2026-12-29)** on branch
+  `ilmanen/rework-theorems-1-2-4-r63` (no PR opened yet; claims unfrozen pending
+  final `Model: "pro"` source review). Theorems 3 (`[1, R]`, F1 closed in
+  `0ac4f51c`), 4 (`3595ed3e`), R63 (`e1adf84b`), 2 (`9b72b99a`), and Theorem 1
+  foundations (`2173b63d`, `b9186f23`, `bb3ef1e1`) pass all 37 warm targets and
+  the joint transitive axiom audit (`18,881` declarations, `11,967` private,
+  `1,048` modules, strictly `[Quot.sound, Classical.choice, propext]`). See the
+  [Ilmanen (1995) staged milestone handoff](../papers/Ilmanen1995/README.md#staged-milestone-handoff-2026-12-29)
+  for remaining Theorem 1 bridges, quarantined scratch drafts, pending remote
+  CI cold root builds, and the resumption entry point. The historical PR #29
+  branch remains untouched.
 
 ## Three lines of work
 
