@@ -483,6 +483,31 @@ library, including the geometric prerequisites and private declarations. -/
 #print axioms LeanGeometry.Ilmanen1995.correctedLocalCurvatureEstimate_of_smoothImmersion_Icc
 #print axioms LeanGeometry.Ilmanen1995.correctedLocalCurvatureEstimate_of_smoothImmersion_via_Icc
 
+-- Ilmanen (1995), Theorem 1 verified foundations (removable puncture, annular potentials,
+-- smooth isothermal charts, circle extension, disk double, and Green function).
+#print axioms LeanGeometry.Ilmanen1995.norm_clm_eq_norm_one_of_conformal
+#print axioms LeanGeometry.Ilmanen1995.norm_shrinkerRHS_le_of_conformal
+#print axioms LeanGeometry.Ilmanen1995.conformalEnergyDensity_eq_two_mul_norm_sq
+#print axioms LeanGeometry.Ilmanen1995.gulliver_removable_puncture
+#print axioms LeanGeometry.Ilmanen1995.setLIntegral_pbAreaDensity_le_mul_sq
+#print axioms LeanGeometry.Ilmanen1995.dyadic_log_capacity_le
+#print axioms LeanGeometry.Ilmanen1995.exists_harmonic_potential_on_punctured_disc
+#print axioms LeanGeometry.Ilmanen1995.exists_smooth_isothermal_chart_at
+#print axioms LeanGeometry.Ilmanen1995.exists_smooth_conformal_chart_at
+#print axioms LeanGeometry.Ilmanen1995.exists_smooth_circle_lift_diffeomorph_complex
+#print axioms LeanGeometry.Ilmanen1995.restrictDiffeomorphBall
+#print axioms LeanGeometry.Ilmanen1995.exists_smooth_lift_of_circle_map
+#print axioms LeanGeometry.Ilmanen1995.exists_smooth_circle_lift_diffeomorph_plane
+#print axioms LeanGeometry.Ilmanen1995.DoubleE2.eulerChar_eq
+#print axioms LeanGeometry.Ilmanen1995.CollaredRegion.exists_symmetricFlatMetricData
+#print axioms LeanGeometry.Ilmanen1995.isContMDiffRiemannianBundle_double
+#print axioms LeanGeometry.Ilmanen1995.greenFn_swap
+#print axioms LeanGeometry.Ilmanen1995.greenFn_eq_zero_of_swap_eq_self
+#print axioms LeanGeometry.Ilmanen1995.contMDiffAt_greenFn
+#print axioms LeanGeometry.Ilmanen1995.laplacian_greenCorrection_comp_zPos_symm
+#print axioms LeanGeometry.Ilmanen1995.exists_harmonic_conjugate_ball
+#print axioms LeanGeometry.Ilmanen1995.exists_smooth_isothermal_chart
+
 open Lean Elab Command
 
 run_cmd do

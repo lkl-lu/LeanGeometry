@@ -1359,7 +1359,7 @@ abbrev E2 := EuclideanSpace ℝ (Fin 2)
 local notation "I2" => 𝓘(ℝ, E2)
 
 /-- The canonical linear equivalence `ℝ × ℝ ≃L[ℝ] EuclideanSpace ℝ (Fin 2)`. -/
-noncomputable def planeToE2 : Plane ≃L[ℝ] E2 :=
+noncomputable def doublePlaneToE2 : Plane ≃L[ℝ] E2 :=
   { toFun := fun p ↦ (WithLp.equiv 2 (Fin 2 → ℝ)).symm ![p.1, p.2]
     invFun := fun v ↦ (v 0, v 1)
     left_inv := fun ⟨x, y⟩ ↦ by simp
@@ -1420,11 +1420,11 @@ theorem eulerChar_eq [FiniteCWType ↥C.SigmaBar] (hSigma_euler : eulerChar ↥C
     eulerChar (DoubleE2 C) = 2 :=
   (homeomorph (C := C)).eulerChar_eq.trans (C.eulerChar_doubleSpace hSigma_euler)
 
-/-- The `E2` chart obtained by precomposing with `homeomorph` and postcomposing with `planeToE2`. -/
+/-- The `E2` chart obtained by precomposing with `homeomorph` and postcomposing with `doublePlaneToE2`. -/
 noncomputable def toE2Chart (e : OpenPartialHomeomorph C.doubleSpace Plane) :
     OpenPartialHomeomorph (DoubleE2 C) E2 :=
   ((homeomorph (C := C)).toOpenPartialHomeomorph.trans e).trans
-    planeToE2.toHomeomorph.toOpenPartialHomeomorph
+    doublePlaneToE2.toHomeomorph.toOpenPartialHomeomorph
 
 noncomputable instance instChartedSpace : ChartedSpace E2 (DoubleE2 C) where
   atlas := toE2Chart '' atlas Plane C.doubleSpace
@@ -1449,14 +1449,14 @@ instance instIsManifold : IsManifold I2 ∞ (DoubleE2 C) where
             (𝓘(ℝ, E2).symm ⁻¹' ((toE2Chart f).symm.trans (toE2Chart g)).source ∩ range 𝓘(ℝ, E2)) :=
         fun f g hfg ↦ by
         have hfun : (𝓘(ℝ, E2) ∘ ((toE2Chart f).symm.trans (toE2Chart g)) ∘ 𝓘(ℝ, E2).symm) =
-            fun y : E2 ↦ planeToE2 ((f.symm.trans g) (planeToE2.symm y)) := rfl
-        have hmaps : MapsTo planeToE2.symm
+            fun y : E2 ↦ doublePlaneToE2 ((f.symm.trans g) (doublePlaneToE2.symm y)) := rfl
+        have hmaps : MapsTo doublePlaneToE2.symm
             (𝓘(ℝ, E2).symm ⁻¹' ((toE2Chart f).symm.trans (toE2Chart g)).source ∩ range 𝓘(ℝ, E2))
             (f.symm.trans g).source := fun y hy ↦ by
           simpa [toE2Chart, OpenPartialHomeomorph.trans_source] using hy.1
         rw [hfun]
-        exact planeToE2.contDiff.contDiffOn.comp
-          (hfg.comp planeToE2.symm.contDiff.contDiffOn hmaps) (mapsTo_univ _ _)
+        exact doublePlaneToE2.contDiff.contDiffOn.comp
+          (hfg.comp doublePlaneToE2.symm.contDiff.contDiffOn hmaps) (mapsTo_univ _ _)
       change (ContDiffOn ℝ ∞ _ _ ∧ _)
       exact ⟨hcd a b (by simpa [contDiffGroupoid, contDiffPregroupoid] using hab.1),
         hcd b a (by simpa [contDiffGroupoid, contDiffPregroupoid] using hab.2)⟩
@@ -1473,22 +1473,22 @@ theorem contMDiff_lift {f : C.doubleSpace → C.doubleSpace} (hf : ContMDiff IP 
       (hf.continuous.comp DoubleE2.homeomorph.continuous)).continuousAt, ?_⟩
   have hfun : (extChartAt I2 ⟨f p.val⟩ ∘ (fun q : DoubleE2 C ↦ (⟨f q.val⟩ : DoubleE2 C)) ∘
       (extChartAt I2 p).symm) =
-      fun y : E2 ↦ planeToE2 ((extChartAt IP (f p.val) ∘ f ∘ (extChartAt IP p.val).symm)
-        (planeToE2.symm y)) := rfl
+      fun y : E2 ↦ doublePlaneToE2 ((extChartAt IP (f p.val) ∘ f ∘ (extChartAt IP p.val).symm)
+        (doublePlaneToE2.symm y)) := rfl
   rw [hfun]
   have hbase : ContDiffAt ℝ ∞ (extChartAt IP (f p.val) ∘ f ∘ (extChartAt IP p.val).symm)
       (extChartAt IP p.val p.val) := by
     have h2 := hfp.2
     rw [show range (IP : Plane → Plane) = univ from range_id, contDiffWithinAt_univ] at h2
     exact h2
-  have hpt : planeToE2.symm (extChartAt I2 p p) = extChartAt IP p.val p.val := by
-    change planeToE2.symm (planeToE2 (chartAt Plane p.val p.val)) = chartAt Plane p.val p.val
-    exact planeToE2.symm_apply_apply _
+  have hpt : doublePlaneToE2.symm (extChartAt I2 p p) = extChartAt IP p.val p.val := by
+    change doublePlaneToE2.symm (doublePlaneToE2 (chartAt Plane p.val p.val)) = chartAt Plane p.val p.val
+    exact doublePlaneToE2.symm_apply_apply _
   have hcomp : ContDiffAt ℝ ∞
-      (fun y : E2 ↦ planeToE2 ((extChartAt IP (f p.val) ∘ f ∘ (extChartAt IP p.val).symm)
-        (planeToE2.symm y)))
+      (fun y : E2 ↦ doublePlaneToE2 ((extChartAt IP (f p.val) ∘ f ∘ (extChartAt IP p.val).symm)
+        (doublePlaneToE2.symm y)))
       (extChartAt I2 p p) :=
-    planeToE2.contDiff.contDiffAt.comp _ ((hpt ▸ hbase).comp _ planeToE2.symm.contDiff.contDiffAt)
+    doublePlaneToE2.contDiff.contDiffAt.comp _ ((hpt ▸ hbase).comp _ doublePlaneToE2.symm.contDiff.contDiffAt)
   exact hcomp.contDiffWithinAt
 
 /-- The smooth sheet-swapping involution `τ` on `DoubleE2 C`. -/

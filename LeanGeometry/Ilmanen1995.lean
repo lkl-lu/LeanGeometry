@@ -126,6 +126,11 @@ public import LeanGeometry.Ilmanen1995.SmoothOneManifoldCircles
 public import LeanGeometry.Ilmanen1995.AnnularLocalCurvatureEstimate
 public import LeanGeometry.Ilmanen1995.NoncompactEmbeddedPreservation
 public import LeanGeometry.Ilmanen1995.Theorem2EmbeddedSmoothness
+public import LeanGeometry.Ilmanen1995.GulliverRemovablePuncture
+public import LeanGeometry.Ilmanen1995.HarmonicAnnularEnds
+public import LeanGeometry.Ilmanen1995.SmoothCircleDiskExtension
+public import LeanGeometry.Ilmanen1995.SmoothRiemannianDiskDouble
+public import LeanGeometry.Ilmanen1995.SmoothRiemannianDiskRecognition
 
 /-! # Compatibility imports for the Ilmanen development
 
