@@ -131,6 +131,7 @@ public import LeanGeometry.Ilmanen1995.HarmonicAnnularEnds
 public import LeanGeometry.Ilmanen1995.SmoothCircleDiskExtension
 public import LeanGeometry.Ilmanen1995.SmoothRiemannianDiskDouble
 public import LeanGeometry.Ilmanen1995.SmoothRiemannianDiskRecognition
+public import LeanGeometry.Ilmanen1995.SmoothRiemannianDiskFlow
 public import LeanGeometry.Ilmanen1995.SecondCountableManifoldShrink
 
 /-! # Compatibility imports for the Ilmanen development
